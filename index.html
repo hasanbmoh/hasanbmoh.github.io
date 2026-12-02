@@ -484,7 +484,23 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
 .running .project-card:has(> .project-img:not([hidden])) { display: block; }
 
 .running #awards { background: #ead4be; }
-.running .awards-grid { gap: 0 1.4rem; }
+.running .awards-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .85rem 1.2rem;
+}
+.running .awards-grid > .award-card {
+  flex: 0 0 calc((100% - 2.4rem) / 3);
+  min-width: 0;
+}
+@media (min-width: 960px) {
+  .running .awards-grid > .award-card { flex-basis: calc((100% - 4.8rem) / 5); }
+}
+@media (max-width: 580px) {
+  .running .awards-grid > .award-card { flex-basis: calc((100% - 1.2rem) / 2); }
+  .running .awards-grid > .award-card:last-child { flex-basis: 100%; }
+}
 .running .award-card, .running .award-card:hover {
   border: 0;
   border-top: 1px dashed #9d7961;
@@ -919,6 +935,10 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
   <div class="container">
     <h2>Awards and scholarships</h2>
     <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-year">2026</div>
+        <div class="award-name">NSERC Undergraduate Student Research Award</div>
+      </div>
       <div class="award-card">
         <div class="award-year">2025</div>
         <div class="award-name">UBC Deputy Vice Chancellor's Scholarship</div>
