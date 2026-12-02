@@ -95,6 +95,9 @@
     .log-entry ul { margin: 0; max-width: 70ch; padding-inline-start: 1.15rem; }
     .log-entry li + li { margin-top: .35rem; }
     .log-entry > p + p { grid-column: 2; }
+    .log-entry > .design-figure { grid-column: 2; }
+    .design-figure { margin-top: .85rem; padding: .45rem .45rem 0; border: 1px solid var(--border); background: var(--surface); }
+    .design-figure img { max-width: 100%; height: auto; }
     .parts { width: min(100%, 42rem); margin-top: .9rem; border-collapse: collapse; font-size: .9rem; }
     .parts caption { text-align: left; color: var(--muted); margin-bottom: .4rem; }
     .parts th, .parts td { border-bottom: 1px solid var(--border); text-align: left; padding: .5rem .6rem .5rem 0; vertical-align: top; overflow-wrap: anywhere; }
@@ -102,7 +105,7 @@
     .parts tbody th { font-weight: 500; }
     @media (max-width: 650px) {
       .log-entry { grid-template-columns: minmax(0, 1fr); }
-      .log-entry > p + p { grid-column: auto; }
+      .log-entry > p + p, .log-entry > .design-figure { grid-column: auto; }
     }
 
   </style>
@@ -198,11 +201,19 @@
       <div class="log-entry">
         <h3>September 2&ndash;9 &middot; Schematic</h3>
         <p>I worked through the MCU supply pins, USB-C charging input, and charger connections. I had started with a 1.54-inch e-paper panel, but the bare panel needed more driver circuitry than I wanted to debug before race day, and the ready-made modules were too thick. I switched to a 1.69-inch colour TFT.</p>
+        <figure class="design-figure">
+          <a href="images/watch/watch-schematic.png"><img src="images/watch/watch-schematic.png" width="1187" height="830" alt="Altium schematic showing the STM32, USB-C charging circuit, microSD, display, buttons, and GPS receiver" loading="lazy" decoding="async"></a>
+          <figcaption>Watch schematic &middot; Select image to view full size</figcaption>
+        </figure>
       </div>
       <div class="log-entry">
         <h3>September 9&ndash;17 &middot; PCB layout</h3>
         <div>
           <p>I laid out the 35 &times; 45 mm four-layer board, with the antenna feed, display connector, three buttons, and charging circuit all on the same board. The socket in the final BOM is the Molex 503398-1892, after I looked at two other microSD sockets during planning.</p>
+          <figure class="design-figure">
+            <a href="images/watch/watch-pcb-layout.png"><img src="images/watch/watch-pcb-layout.png" width="852" height="682" alt="Altium PCB layout showing routed traces, component footprints, and board outline" loading="lazy" decoding="async"></a>
+            <figcaption>Four-layer PCB layout &middot; Select image to view full size</figcaption>
+          </figure>
           <table class="parts">
             <caption>Key parts from the final board BOM</caption>
             <thead><tr><th scope="col">Function</th><th scope="col">Part</th></tr></thead>
