@@ -600,6 +600,32 @@ html { scroll-padding-top: 5.5rem; }
   }
   .js-navigation .nav-links a { display: block; padding-block: .35rem; }
 }
+.watch-media {
+  display: grid;
+  gap: .65rem;
+  align-self: start;
+  justify-self: center;
+  width: min(100%, 21rem);
+  padding: .8rem;
+}
+.running .watch-media .flagship-img, .watch-pcb {
+  margin: 0;
+  padding: 0;
+  background: #e0d2bd;
+}
+.running .watch-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+}
+.watch-media:not(:has(> :not([hidden]))) { display: none; }
+.watch-flagship:not(:has(.watch-media > :not([hidden]))) { grid-template-columns: 1fr; }
+@media (min-width: 760px) {
+  .running .watch-flagship:has(.watch-media > :not([hidden])) > .watch-media { grid-column: 2; grid-row: 1; }
+  .running .watch-flagship:has(.watch-media > :not([hidden])) > .flagship-body { grid-column: 1; grid-row: 1; }
+}
   </style>
 </head>
 <body class="running">
@@ -708,9 +734,14 @@ html { scroll-padding-top: 5.5rem; }
       <p class="section-sublabel">Personal Hardware</p>
       <div class="project-group-body">
     <div class="project-flagship watch-flagship">
-      <a class="flagship-img" href="./watch.html" data-project-image hidden>
-        <img src="images/watch/watch-front.jpg" alt="Front view of the assembled GPS watch" decoding="async">
-      </a>
+      <div class="watch-media">
+        <a class="flagship-img" href="./watch.html" data-project-image hidden>
+          <img src="images/watch/watch-front.jpg" alt="Front view of the assembled GPS watch" decoding="async">
+        </a>
+        <figure class="watch-pcb">
+          <img src="images/watch/watch-pcb-layout.png" width="852" height="682" alt="Altium layout of the GPS watch PCB showing routed traces and component footprints" loading="lazy" decoding="async">
+        </figure>
+      </div>
       <div class="flagship-body">
         <div class="flagship-title">Marathon GPS Running Watch</div>
         <div class="flagship-org">Independent Project · September 2026</div>
