@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hasan Mohammad — Electrical Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F7F3;
+      --surface: #FFFFFF;
+      --text: #1A1714;
+      --muted: #555C54;
+      --accent: #285842;
+      --border: #D9DDD5;
+      --mono: 'DM Mono', monospace;
+      --serif: 'DM Serif Display', serif;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 400;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      max-width: 1100px;
+      margin-inline: auto;
+      padding: 1.25rem 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem 2rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-logo { color: var(--text); font-weight: 600; text-decoration: none; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.5rem; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; text-decoration: none; }
+    .nav-links a:hover { text-decoration: underline; }
+
+    /* HERO */
+    #hero { padding-block: clamp(3.5rem, 8vw, 7rem) 3.5rem; }
+    h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.05; }
+    .hero-role { margin-top: 0.85rem; color: var(--accent); }
+    .hero-sub { margin-top: 1rem; font-size: 1.12rem; color: var(--muted); max-width: 58ch; }
+    .hero-cta { margin-top: 1.5rem; }
+
+    .text-link { color: var(--accent); font-weight: 500; text-underline-offset: 0.25em; }
+
+    /* SECTIONS */
+    section { padding: 3.75rem 2rem; }
+    nav { width: calc(100% - 4rem); }
+    .container { max-width: 1100px; margin-inline: auto; }
+    .section-sublabel { font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; }
+    h2 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.15; margin-bottom: 3rem; }
+
+    /* ABOUT */
+    #about { background: var(--surface); }
+    .about-layout { display: grid; grid-template-columns: 1fr 1.5fr; gap: 5rem; align-items: start; }
+    .about-img-wrap { position: relative; aspect-ratio: 3/4; max-height: 480px; }
+    .about-img-wrap img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .about-layout:has(.about-img-wrap[hidden]) { grid-template-columns: 1fr; }
+    .about-img-wrap::after { content: ''; position: absolute; inset: 12px -12px -12px 12px; border: 1px solid var(--border); z-index: -1; }
+    .about-text p { color: var(--muted); margin-bottom: 1.2rem; }
+    .about-text p:first-of-type { font-size: 1.1rem; color: var(--text); font-weight: 400; }
+
+    /* EXPERIENCE */
+    #experience { background: var(--bg); }
+    .exp-list { display: flex; flex-direction: column; gap: 1.5rem; }
+    .exp-card { background: var(--surface); border: 1px solid var(--border); padding: 2rem 2.2rem; display: grid; grid-template-columns: 1fr auto; gap: 0.3rem 2rem; }
+    .exp-org { font-family: var(--serif); font-size: 1.2rem; }
+    .exp-date { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); letter-spacing: 0.05em; white-space: nowrap; padding-top: 4px; }
+    .exp-role { font-family: var(--mono); font-size: 0.72rem; color: var(--accent); letter-spacing: 0.06em; }
+    .exp-bullets { margin-top: 1rem; grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.5rem; }
+    .exp-bullets li { color: var(--muted); font-size: 0.9rem; padding-left: 1.2rem; position: relative; list-style: none; }
+    .exp-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--accent); font-size: 0.7rem; top: 0.25rem; }
+
+    /* PROJECTS */
+    #projects { background: var(--surface); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .projects-grid--2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    @media (max-width: 700px) { .projects-grid--2 { grid-template-columns: 1fr; } }
+
+    /* Flagship wide card */
+    .project-flagship {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 400px 1fr;
+      gap: 0;
+      margin-bottom: 1.5rem;
+      transition: box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+    .flagship-img { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .flagship-img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .flagship-img[hidden], .project-img[hidden] { display: none; }
+    .project-flagship:has(> .flagship-img[hidden]) { grid-template-columns: 1fr; }
+    .watch-flagship .flagship-img img { height: auto; max-height: 24rem; object-fit: contain; }
+    .watch-flagship .flagship-img { padding: 1.25rem 1.25rem 0; }
+    .watch-flagship .text-link { align-self: flex-start; margin-top: 1rem; }
+    .flagship-body { padding: 2.2rem; display: flex; flex-direction: column; justify-content: center; }
+    .flagship-eyebrow, .project-eyebrow { color: var(--muted); font-size: 0.8rem; margin-bottom: 0.45rem; }
+    .flagship-title { font-family: var(--serif); font-size: 1.6rem; line-height: 1.2; margin-bottom: 0.4rem; }
+    .flagship-org { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 1rem; }
+    .flagship-desc { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+    .flagship-tags { margin-top: 1.2rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+    /* Regular project cards */
+    .project-card { background: var(--bg); border: 1px solid var(--border); padding: 2rem; position: relative; overflow: hidden; }
+    .project-img { margin-bottom: 1.5rem; overflow: hidden; }
+    .project-img img { display: block; width: 100%; height: auto; }
+    .research-media { aspect-ratio: 16 / 9; }
+    .research-media img { height: 100%; object-fit: contain; }
+    .project-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.4rem; }
+    .project-org { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.05em; margin-bottom: 0.8rem; }
+    .project-desc { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+    .project-tags { margin-top: 1.4rem; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .tag { font-family: var(--mono); font-size: 0.69rem; color: var(--muted); }
+    .tag + .tag::before { content: "·"; margin-inline: 0.2rem 0.5rem; }
+
+    /* AWARDS */
+    #awards { background: var(--bg); }
+    .awards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.2rem; }
+    .award-card { background: var(--surface); border: 1px solid var(--border); padding: 1.6rem; }
+    .award-card:hover { box-shadow: 0 6px 24px rgba(0,0,0,0.05); }
+    .award-year { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+    .award-name { font-size: 0.95rem; font-weight: 400; line-height: 1.4; }
+
+    /* SKILLS */
+    #skills { background: var(--surface); }
+    .skills-layout { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem; }
+    .skill-group h3 { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
+    .skill-group h3::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+    .skill-list { list-style: none; }
+    .skill-item { padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .skill-item strong { display: block; font-weight: 500; }
+    .skill-example { display: inline-block; margin-top: 1rem; color: var(--accent); font-size: 0.82rem; text-underline-offset: 0.2em; }
+
+    /* CONTACT */
+    #contact { border-top: 1px solid var(--border); }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; }
+    footer { max-width: 1100px; width: calc(100% - 4rem); margin-inline: auto; padding-block: 1.5rem; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.85rem; }
+
+    hr.section-divider { border: none; border-top: 1px solid var(--border); margin: 2.5rem 0 2rem; }
+
+    @media (max-width: 900px) {
+      nav, footer { width: calc(100% - 3rem); }
+      .nav-links { gap: 1rem; }
+      section { padding: 3rem 1.5rem; }
+      .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+      .project-flagship { grid-template-columns: 1fr; }
+      .exp-card { grid-template-columns: 1fr; }
+      .exp-date { order: -1; }
+    }
+/* Shared preview controls */
+a:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+.hero-layout { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:clamp(2rem,6vw,6rem); align-items:center; }
+.hero-figure img { display:block; width:100%; object-fit:cover; }
+
+.hero-cta a { display:inline-block; background:var(--accent); color:#fff; padding:.65rem 1rem; text-decoration:none; }
+.hero-cta a:hover { text-decoration:underline; }
+.about-layout { display:block; max-width:72ch; }
+h2 { margin-bottom:1.7rem; }
+.hero-role { font-weight:700; }
+.project-img img { max-height:23rem; object-fit:contain; }
+.projects-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr)); }
+.skills-layout,.awards-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); }
+
+
+
+/* Shared hero composition */
+.hero-layout { grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); }
+.hero-layout h1 > span { display: block; }
+.hero-art { position: relative; min-width: 0; }
+.hero-figure { position: relative; z-index: 1; }
+.hero-figure img { aspect-ratio: 4 / 5; object-position: center 34%; }
+.hero-graphic { display: none; pointer-events: none; }
+
+/* Running */
+.running {
+  --bg: #ede9e0;
+  --surface: #fffaf0;
+  --text: #211c18;
+  --muted: #56504a;
+  --accent: #9e310b;
+  --border: #d4c7b8;
+  --serif: var(--sans);
+}
+.running nav { border-bottom: 0; }
+.running #hero {
+  background: #221c18;
+  color: #fff8eb;
+  border-block: 6px solid #ff682f;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.running #hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(135deg, transparent 0 24px, #f9936b27 24px 25px), #a43c1a;
+  clip-path: polygon(71% 0, 100% 0, 100% 100%, 48% 100%);
+}
+.running .hero-layout { gap: clamp(1.5rem, 4vw, 4rem); }
+.running .hero-role, .running .hero-sub { color: #fff1e2; max-width: 47ch; }
+.running h1 { font-size: clamp(2.8rem, 7.4vw, 7.8rem); font-weight: 800; letter-spacing: -.09em; line-height: .86; }
+.running .hero-figure { width: 66%; margin: 12% auto 12% 12%; border: 4px solid #fff1cf; box-shadow: 10px 10px #221c18; }
+.running .hero-graphic { display: block; position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; }
+.running .hero-cta a { background: #ff814e; color: #211c18; font-weight: 700; }
+.running h2 { letter-spacing: -.05em; font-weight: 800; }
+.running .exp-card, .running .project-card, .running .project-flagship { border-top: 3px solid #211c18; }
+.running .section-sublabel { color: var(--accent); font-weight: 500; }
+
+@media (min-width: 651px) and (max-width: 820px) {
+  .hero-layout h1 { font-size: clamp(3rem, 7.2vw, 4.2rem); }
+}
+@media (max-width: 650px) {
+  .running #hero::before { clip-path: polygon(100% 46%, 100% 100%, 0 100%); }
+  .hero-layout h1 { font-size: clamp(2.8rem, 11vw, 4.75rem); }
+}
+
+@media (max-width:650px) {
+  .hero-layout,.classic .hero-layout { grid-template-columns:1fr; }
+  .hero-art { width:min(100%,300px); }
+  .project-card,.flagship-body,.exp-card { padding:1.25rem; }
+  .nav-links { gap:.45rem 1rem; }
+}
+@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+.about-stats {
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem 2rem;
+  border-top:1px solid var(--border);
+  padding-top:1.25rem;
+  margin-top:1.5rem;
+}
+.stat-num { font:600 1.3rem/1.4 var(--mono); color:var(--accent); }
+.stat-label { color:var(--muted); font-size:.82rem; }
+.contact-blurb { margin-bottom:1rem; color:var(--muted); }
+footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 1.5rem; }
+
+/* Group headings and content share a rail, table, or feed depending on the theme. */
+.project-group + .project-group { margin-top: 2.5rem; }
+.project-group .project-group-body > :last-child { margin-bottom: 0; }
+.project-group .section-sublabel { margin-bottom: .9rem; }
+
+/* Classic uses an editorial rail and open project rows. */
+.classic .project-group { border-top: 1px solid var(--border); padding-top: 1.5rem; }
+.classic .project-card, .classic .project-flagship {
+  background: transparent;
+  border-width: 0 0 1px;
+  padding-inline: 0;
+}
+.classic .project-flagship { align-items: start; }
+.classic .flagship-img { align-self: start; }
+.classic .flagship-img img { height: auto; max-height: 23rem; object-fit: contain; }
+.classic .watch-flagship .flagship-img { padding: 0; }
+.classic .award-card { background: transparent; border-width: 1px 0 0; padding-inline: 0; }
+.classic .award-card:hover { box-shadow: none; }
+
+/* Biomedical uses framed specimens and a ruled experience table. */
+.biomedical .about-layout { max-width: none; }
+.biomedical .about-text { max-width: 80ch; }
+.biomedical .about-stats { border: 1px solid var(--border); padding: 1rem; background: var(--surface); }
+.biomedical .exp-list { border: 1px solid var(--border); gap: 1px; background: var(--border); }
+.biomedical .exp-card { border: 0; }
+.biomedical .project-group { border: 1px solid var(--border); background: var(--bg); }
+.biomedical .project-group .section-sublabel {
+  margin: 0;
+  padding: .7rem 1rem;
+  background: #173b2e;
+  color: #f5f9ee;
+  overflow-wrap: anywhere;
+}
+.biomedical .project-group-body { padding: clamp(.9rem, 2.4vw, 2rem); }
+.biomedical .project-card .project-img, .biomedical .flagship-img {
+  background: #dee8df;
+  border: 1px solid var(--border);
+}
+.biomedical .project-img img { max-height: 16rem; }
+.biomedical .project-flagship { background: var(--surface); }
+.biomedical .flagship-img img { max-height: 25rem; object-fit: contain; }
+.biomedical .watch-flagship .flagship-img { padding: .65rem; }
+
+/* Running uses a centered feed and consistent horizontal project cards. */
+.running #about .container, .running #experience .container, .running #projects .container { max-width: 880px; }
+.running .about-layout { max-width: none; }
+.running .about-stats {
+  background: var(--text);
+  color: var(--surface);
+  border: 0;
+  padding: 1rem 1.25rem;
+  justify-content: space-between;
+}
+.running .stat-num { color: #ff9d70; }
+.running .stat-label { color: var(--surface); }
+.running .exp-card { border-top-color: var(--accent); }
+.running .project-group + .project-group { margin-top: 3.25rem; }
+.running .project-group .section-sublabel {
+  border-left: 5px solid #d64b18;
+  padding-left: .65rem;
+  font-size: .78rem;
+}
+.running .project-group-body > :is(.projects-grid, .projects-grid--2) { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+.running .project-card { background: var(--surface); }
+.running .project-flagship { background: var(--surface); }
+.running .flagship-img img { max-height: 23rem; object-fit: contain; }
+.running .watch-flagship .flagship-img { padding: 1rem; }
+
+@media (min-width: 760px) {
+  .classic #about .about-layout, .classic #experience .container,
+  .classic #awards .container, .classic #skills .container,
+  .classic .project-group {
+    display: grid;
+    grid-template-columns: minmax(10rem, .34fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(1.5rem, 5vw, 5rem);
+    max-width: 1100px;
+  }
+  .classic .project-flagship { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .classic .flagship-body { padding: .15rem 0 1.5rem 1.4rem; }
+  .classic .project-group .section-sublabel { margin-top: .35rem; }
+  .biomedical .exp-card { grid-template-columns: minmax(0, 1fr) auto; }
+  .biomedical .exp-date { order: 0; }
+  .biomedical .project-flagship { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .running .exp-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .running .exp-card { grid-template-columns: minmax(0, 1fr); align-content: start; padding: 1.4rem; }
+  .running .exp-date { order: -1; }
+  .running .project-flagship { grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr); }
+  .running .project-card:has(> .project-img:not([hidden])) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    grid-template-rows: repeat(4, auto) 1fr;
+    column-gap: 1.5rem;
+    align-items: start;
+  }
+  .running .project-card:has(> .project-img:not([hidden])) > :not(.project-img) { grid-column: 2; }
+  .running .project-img { grid-column: 1; grid-row: 1 / span 5; margin: 0; }
+}
+
+
+/* Orange draft: a workshop notebook built around the existing portfolio. */
+.running {
+  --bg: #ebe2d3;
+  --surface: #f8f0e2;
+  --text: #2e261e;
+  --brown: #674432;
+  --muted: #5b5045;
+  --accent: #9e310b;
+  --orange: #ff7845;
+  --border: #bcae9b;
+  --serif: 'DM Serif Display', Georgia, serif;
+}
+.running nav { border-bottom: 2px solid var(--brown); }
+.running .nav-logo { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: .3em; }
+.running #hero {
+  color: var(--text);
+  border-block: 5px solid var(--brown);
+  background: var(--surface);
+}
+.running #hero::before {
+  background: repeating-linear-gradient(0deg, #67443238 0 1px, transparent 1px 24px), var(--orange);
+  clip-path: polygon(76% 0, 100% 0, 100% 100%, 61% 100%);
+}
+.running .hero-role, .running .hero-sub { color: var(--text); }
+.running .hero-role { font: 500 .9rem/1.5 var(--mono); margin-top: 1.5rem; }
+.running h1 { font-weight: 400; line-height: .91; letter-spacing: -.065em; }
+.running h1 span:last-child { color: var(--accent); font-style: italic; }
+.running .hero-figure {
+  width: 71%;
+  margin: 8% auto;
+  transform: rotate(3deg);
+  border: 0;
+  padding: 8px 8px 16px;
+  background: #f8f0e2;
+  box-shadow: 5px 6px 0 var(--brown);
+}
+.running .hero-figure::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -11px;
+  left: 31%;
+  width: 38%;
+  height: 23px;
+  transform: rotate(-8deg);
+  background: #ff7845e8;
+}
+.running .hero-cta a { background: var(--orange); color: var(--text); box-shadow: 3px 3px var(--brown); }
+.running h2 { font-weight: 400; letter-spacing: -.035em; }
+.running #about .container, .running #experience .container, .running #projects .container { max-width: 1100px; }
+
+.running #about {
+  background: #e9dbc7;
+  border-block: 1px solid #ad9980;
+}
+.running .about-layout { display: grid; gap: 1.5rem; }
+.running .about-text { max-width: 68ch; }
+.running .about-stats {
+  margin: 0;
+  padding: .7rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 4px 4px var(--border);
+}
+.running .about-stats > div { min-width: 0; }
+.running .stat-num { color: var(--accent); }
+.running .stat-label { color: var(--muted); line-height: 1.4; }
+
+.running #experience { background: var(--surface); }
+.running .exp-list { display: flex; gap: 0; border-left: 2px solid var(--brown); margin-left: .45rem; }
+.running .exp-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 0 1.75rem 1.45rem;
+  margin-bottom: 1.75rem;
+  border: 0;
+  border-bottom: 1px dashed var(--border);
+  background: transparent;
+}
+.running .exp-card:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.running .exp-card::before {
+  content: '';
+  position: absolute;
+  top: .57rem;
+  left: -.41rem;
+  width: .72rem;
+  height: .72rem;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 1px solid var(--brown);
+  outline: 3px solid var(--surface);
+}
+.running .exp-org { font-size: 1.4rem; }
+.running .exp-date { order: -1; white-space: normal; }
+
+.running #projects {
+  background-color: var(--bg);
+  background-image: radial-gradient(#76543e26 .8px, transparent .8px);
+  background-size: 14px 14px;
+}
+.running .project-group {
+  border-top: 2px solid var(--brown);
+  padding-top: .8rem;
+}
+.running .project-group .section-sublabel {
+  width: fit-content;
+  max-width: 100%;
+  padding: .25rem .6rem;
+  border: 0;
+  background: var(--orange);
+  color: var(--text);
+}
+.running .project-group + .project-group { margin-top: 3.5rem; }
+.running .project-flagship, .running .project-card {
+  border: 1px solid var(--border);
+  box-shadow: 3px 3px #9c795c;
+}
+.running .flagship-img, .running .watch-flagship .flagship-img { padding: .8rem; background: #e0d2bd; }
+.running .flagship-img img { height: auto; }
+.running .flagship-title { font-size: clamp(1.65rem, 3vw, 2.45rem); }
+.running .project-card .project-img { padding: .4rem; background: #e0d2bd; margin-bottom: .85rem; }
+.running .project-card .project-img img { max-height: 14rem; object-fit: contain; }
+.running .project-card:has(> .project-img:not([hidden])) { display: block; }
+
+.running #awards { background: #ead4be; }
+.running .awards-grid { gap: 0 1.4rem; }
+.running .award-card, .running .award-card:hover {
+  border: 0;
+  border-top: 1px dashed #9d7961;
+  padding-inline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.running #skills { background: var(--surface); }
+.running .skill-group h3 { color: var(--accent); }
+.running #contact { background: var(--text); color: #fff6e9; }
+.running #contact .contact-blurb { color: #ebdcc9; }
+.running #contact .text-link { color: #ffb093; overflow-wrap: anywhere; }
+
+@media (min-width: 760px) {
+  .running .hero-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .running .about-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
+  .running .about-stats { grid-template-columns: minmax(0, 1fr); transform: rotate(-2deg); }
+  .running .about-stats > div + div { border-top: 1px dashed var(--border); padding-top: .65rem; }
+  .running #experience .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 2rem; }
+  .running .exp-card { grid-template-columns: minmax(0, 1fr) auto; }
+  .running .exp-date { order: 0; }
+  .running .project-group-body > :is(.projects-grid, .projects-grid--2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .running .project-group:last-child .project-group-body > .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .running .project-flagship { grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); }
+  .running .project-group:nth-of-type(odd) .project-flagship:has(> .flagship-img:not([hidden])) > .flagship-img {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .running .project-group:nth-of-type(odd) .project-flagship:has(> .flagship-img:not([hidden])) > .flagship-body {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+@media (max-width: 650px) {
+  .running #hero::before { clip-path: polygon(100% 49%, 100% 100%, 8% 100%); }
+  .running .hero-art { justify-self: center; }
+}
+
+.watch-project-link {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: .6rem .95rem;
+  background: var(--orange);
+  color: var(--text);
+  border: 1px solid var(--brown);
+  box-shadow: 3px 3px var(--brown);
+  font-weight: 700;
+  text-decoration: none;
+}
+.watch-project-link:hover { text-decoration: underline; }
+  </style>
+</head>
+<body class="running">
+
+<nav>
+  <a href="#hero" class="nav-logo">Hasan Mohammad</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container hero-layout">
+    <div>
+      <h1><span>Hasan</span> <span>Mohammad</span></h1>
+      <p class="hero-role">Electrical engineering student at UBC Okanagan</p>
+      <p class="hero-sub">I build circuit boards and embedded systems. At UBC&rsquo;s Molecular Data Storage Lab, I write software to track drift in single-molecule microscopy.</p>
+
+      <p class="hero-cta"><a href="#projects">View projects &rarr;</a></p>
+    </div>
+    <div class="hero-art">
+      <canvas class="hero-graphic" width="440" height="480" aria-hidden="true"></canvas>
+      <figure class="hero-figure">
+        <img src="../../images/about/hasan-mohammad.jpg" alt="Portrait of Hasan Mohammad">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-text">
+        <h2>About</h2>
+        <p>I study electrical engineering at UBC Okanagan and work on embedded systems and PCB design.</p>
+        <p>I led electrical work on Okanagan Marine Robotics&rsquo; underwater vehicle for RoboSub 2025. Our team finished 11th out of 58. I also work in UBC&rsquo;s Molecular Data Storage Lab, where I write drift correction software and help prepare samples for single-molecule fluorescence microscopy.</p>
+        <p>I&rsquo;m looking for a co-op in embedded systems, power electronics, or hardware design.</p>
+      </div>
+      <div class="about-stats">
+          <div>
+            <div class="stat-num">91.3%</div>
+            <div class="stat-label">CGPA</div>
+          </div>
+          <div>
+            <div class="stat-num">11th</div>
+            <div class="stat-label">At RoboSub 2025</div>
+          </div>
+          <div>
+            <div class="stat-num">800+</div>
+            <div class="stat-label">Students Reached through Outreach</div>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2>Experience</h2>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div class="exp-org">Okanagan Marine Robotics</div>
+        <div class="exp-date">Sept 2024 – Present</div>
+        <div class="exp-role">Electrical Lead · Engineering Design Team</div>
+        <ul class="exp-bullets">
+          <li>Led electromechanical integration and validation of an autonomous underwater vehicle, coordinating 6 embedded electronics, sensing, power, and communication subsystems</li>
+          <li>Reworked and tested 19 boards with 0402 and QFN components</li>
+          <li>Debugged and validated power and communication subsystems across 12 PCBs using oscilloscopes and firmware-level diagnostics</li>
+          <li>Led design of the 2025 electrical suite — 7 PCBs including killswitch, power distribution, servo control, and STM32 main controller</li>
+          <li>System achieved 11th place out of 58 international teams (2nd in Canada) at RoboSub competition</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-org">UBC Molecular Data Storage Lab</div>
+        <div class="exp-date">Oct 2024 – Present</div>
+        <div class="exp-role">Research Assistant · Kelowna, BC</div>
+        <ul class="exp-bullets">
+          <li>Developed Python software for real-time drift estimation in single-molecule localization microscopy and presented it at Frontiers in Biophysics 2026</li>
+          <li>Evaluated gold nanoparticle fiducials for multi-hour DNA-PAINT imaging and designed a low-volume TIRF sample chamber</li>
+          <li>Designed a six-helix DNA origami tube in caDNAno</li>
+          <li>Created engineering drawings and collaborated with technicians to fabricate parts with 0.067mm precision</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2>Projects</h2>
+
+    <div class="project-group">
+      <p class="section-sublabel">Personal Hardware</p>
+      <div class="project-group-body">
+    <div class="project-flagship watch-flagship">
+      <a class="flagship-img" href="./watch.html" data-project-image hidden>
+        <img src="../../images/watch/watch-front.jpg" alt="Front view of the assembled GPS watch" decoding="async">
+      </a>
+      <div class="flagship-body">
+        <div class="flagship-title">Marathon GPS Running Watch</div>
+        <div class="flagship-org">Independent Project · September 2026</div>
+        <p class="flagship-desc">Built a GPS watch around a custom 35 × 45 mm four-layer PCB with an STM32U385 microcontroller, a MAX-M10S GNSS receiver, and a 50 Ω antenna feed. Wrote C/C++ firmware for live pace and GPS track logging to internal flash and packaged the electronics in a 3D-printed case. Measured about 14 hours of battery life with GNSS active and wore the watch for the Kelowna Marathon (3:55:15).</p>
+        <div class="flagship-tags">
+          <span class="tag">PCB Design</span>
+          <span class="tag">STM32</span>
+          <span class="tag">GNSS</span>
+          <span class="tag">Embedded C/C++</span>
+          <span class="tag">RF Layout</span>
+        </div>
+        <a class="watch-project-link" href="./watch.html">View watch project →</a>
+      </div>
+    </div>
+      </div>
+    </div>
+
+<!-- AUV FLAGSHIP -->
+    <div class="project-group">
+      <p class="section-sublabel">Okanagan Marine Robotics</p>
+      <div class="project-group-body">
+    <div class="project-flagship">
+      <div class="flagship-img">
+          <img src="../../images/marine-robotics/okmr_v2.jpg" alt="AUV">
+      </div>
+      <div class="flagship-body">
+        <div class="flagship-eyebrow">Flagship Project</div>
+        <div class="flagship-title">Autonomous Underwater Vehicle</div>
+        <div class="flagship-org">RoboSub 2025 · Summer Build & Integration</div>
+        <p class="flagship-desc">As electrical lead, I coordinated six subsystems and helped integrate and debug the vehicle for RoboSub 2025. I also repaired and tested circuit boards during the build.</p>
+        <div class="flagship-tags">
+          <span class="tag">Hardware Design</span>
+          <span class="tag">Altium</span>
+          <span class="tag">System Integration</span>
+          <span class="tag">PCB Rework</span>
+          <span class="tag">Leadership</span>
+          <span class="tag">Embedded Systems</span>
+          <span class="tag">Embedded Programming</span>
+          <span class="tag">RoboSub 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUV SUB-PROJECTS -->
+    <div class="projects-grid" style="margin-bottom: 3rem;">
+      <div class="project-card" id="auv-controller" style="scroll-margin-top: 6rem">
+        <div class="project-img">
+          <img src="../../images/marine-robotics/stm32_board.png" alt="STM32F7 Main Controller PCB — Altium Render">
+        </div>
+        <div class="project-eyebrow">Solo Project</div>
+        <div class="project-title">STM32F7 Main Controller Board</div>
+        <div class="project-org">Okanagan Marine Robotics · 2025</div>
+        <p class="project-desc">Designed the AUV&rsquo;s STM32 controller board with a CAN bus, USB-to-JTAG debugging, a Jetson interface, leak and environmental sensors, and eight PWM outputs for thruster control. It plugs directly into the power distribution board.</p>
+        <div class="project-tags">
+          <span class="tag">STM32F7</span>
+          <span class="tag">Altium Designer</span>
+          <span class="tag">CAN Bus</span>
+          <span class="tag">USB-to-JTAG</span>
+          <span class="tag">8× PWM</span>
+          <span class="tag">Jetson Interface</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img" data-project-image hidden>
+          <img src="../../images/marine-robotics/pcb-suite.jpg" alt="Marine robotics electrical system circuit boards" decoding="async">
+        </div>
+        <div class="project-title">Full Electrical Architecture — 7 PCBs</div>
+        <div class="project-org">Okanagan Marine Robotics · 2025</div>
+        <p class="project-desc">Coordinated the design of seven PCBs for the 2025 vehicle, including the kill switch, power distribution board, servo controller, and STM32 main controller.</p>
+        <div class="project-tags">
+          <span class="tag">PCB Design Lead</span>
+          <span class="tag">Power Distribution</span>
+          <span class="tag">Killswitch</span>
+          <span class="tag">Servo Control</span>
+          <span class="tag">Altium Designer</span>
+        </div>
+      </div>
+
+
+    </div>
+      </div>
+    </div>
+
+<!-- LAB PROJECTS -->
+    <div class="project-group">
+      <p class="section-sublabel" id="research-projects" style="scroll-margin-top: 6rem">UBC Molecular Data Storage Lab</p>
+      <div class="project-group-body">
+    <div class="projects-grid--2" style="margin-bottom:3rem;">
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="../../images/research/drift-correction.png" alt="Screenshot of the drift correction interface" decoding="async">
+        </div>
+        <div class="project-title">Real-Time Drift Correction for Single-Molecule Microscopy</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · Presented August 2026</div>
+        <p class="project-desc">Built a Python and PyQtGraph interface that tracks gold nanoparticle fiducials to estimate drift during image acquisition. Compared Gaussian, phasor, and radial symmetry localization methods and presented the work at Frontiers in Biophysics 2026. Closed-loop microscope stage integration is in progress.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyQtGraph</span>
+          <span class="tag">SMLM</span>
+          <span class="tag">Image Analysis</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="../../images/research/dna-paint-fiducials.png" alt="Microscopy image of gold nanoparticle fiducials" decoding="async">
+        </div>
+        <div class="project-title">Gold Nanoparticle Fiducials for DNA-PAINT</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · Manuscript in Preparation</div>
+        <p class="project-desc">Tested gold nanoparticle attachment methods for tracking drift during two- to three-hour DNA-PAINT acquisitions. Compared formulations for marker adhesion, DNA-PAINT blinking, and measured image resolution. Contributed to the manuscript draft.</p>
+        <div class="project-tags">
+          <span class="tag">DNA-PAINT</span>
+          <span class="tag">Gold Nanoparticles</span>
+          <span class="tag">Fluorescence Microscopy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="../../images/research/tirf-chamber.png" alt="Fabricated TIRF microscope sample chamber" decoding="async">
+        </div>
+        <div class="project-title">TIRF Microscope Sample Chamber</div>
+        <div class="project-org">UBC Molecular Data Storage Lab</div>
+        <p class="project-desc">Designed and fabricated a sealed fluidic chamber for imaging DNA origami by total internal reflection fluorescence microscopy. The chamber was designed to reduce sample volume, simplify handling, and limit evaporation and thermal drift during long acquisitions.</p>
+        <div class="project-tags">
+          <span class="tag">Fluidic Design</span>
+          <span class="tag">Mechanical Design</span>
+          <span class="tag">TIRF Microscopy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="../../images/research/dna-origami-tube.png" alt="Design render of the six-helix DNA origami tube" decoding="async">
+        </div>
+        <div class="project-title">Six-Helix DNA Origami Tube</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · In Progress</div>
+        <p class="project-desc">Designed a six-helix DNA origami tube in caDNAno, laying out staples and crossovers. Exploring biotin functionalization and evaluating the design with oxDNA.</p>
+        <div class="project-tags">
+          <span class="tag">DNA Origami</span>
+          <span class="tag">caDNAno</span>
+          <span class="tag">oxDNA</span>
+        </div>
+      </div>
+
+    </div>
+      </div>
+    </div>
+
+<!-- ISS FLAGSHIP -->
+    <div class="project-group">
+      <p class="section-sublabel">International Space Station</p>
+      <div class="project-group-body">
+    <div class="project-flagship" style="margin-bottom:1.5rem;">
+      <div class="flagship-img">
+          <img src="../../images/iss/ISS_Main1.jpg" alt="ISS Earth View">
+      </div>
+      <div class="flagship-body">
+        <div class="flagship-title">Student Experiments Aboard the ISS</div>
+        <div class="flagship-org">2019 – 2023 · Secondary School</div>
+        <p class="flagship-desc">Designed and programmed four student experiments that ran aboard the ISS and returned imagery and sensor data. Two were named Top 50 finalists in ESA Mission Space Lab.</p>
+        <div class="flagship-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Remote Sensing</span>
+          <span class="tag">ESA Mission Space Lab</span>
+          <span class="tag">Orbital Science</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ISS SUB-CARDS -->
+    <div class="projects-grid--2" style="margin-bottom:3rem;">
+
+      <div class="project-card">
+        <div class="project-title">Orbital Wildfire Risk Mapping</div>
+        <div class="project-org">ISS · Experiment I</div>
+        <p class="project-desc">Used time-lapse imagery from the ISS to calculate NDVI, a measure of vegetation greenness, and explored its use in wildfire risk mapping.</p>
+        <div class="project-tags">
+          <span class="tag">NDVI Analysis</span>
+          <span class="tag">Remote Sensing</span>
+          <span class="tag">Python</span>
+          <span class="tag">Climate Science</span>
+          <span class="tag">Top 50 Global Finalist</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="../../images/iss/Elevation.png" alt="Earth Mass Map">
+        </div>
+        <div class="project-title">Earth Mass Distribution Map</div>
+        <div class="project-org">ISS · Experiment II</div>
+        <p class="project-desc">Used ISS orbital velocity data to estimate variations in Earth&rsquo;s gravitational field and explored what those estimates might suggest about mass distribution.</p>
+        <div class="project-tags">
+          <span class="tag">Orbital Mechanics</span>
+          <span class="tag">Gravitational Physics</span>
+          <span class="tag">Python</span>
+          <span class="tag">Geophysics</span>
+          <span class="tag">Top 50 Global Finalist</span>
+        </div>
+      </div>
+
+    </div>
+      </div>
+    </div>
+
+<!-- OTHER PROJECTS -->
+    <div class="project-group">
+      <p class="section-sublabel">Other Projects</p>
+      <div class="project-group-body">
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-img">
+            <img src="../../images/other/Loop_Image.jpg" alt="Fatigue tracker prototype">
+        </div>
+        <div class="project-eyebrow">Hackathon · Top 6 of 180 Teams</div>
+        <div class="project-title">Fatigue and Sleep Tracker Prototype</div>
+        <div class="project-org">24-Hour Hackathon · Canada</div>
+        <p class="project-desc">Built the hardware for a 24-hour hackathon prototype using a Raspberry Pi, MAX30100 sensor, button, and LED. The prototype sent heart-rate readings to a teammate&rsquo;s Flask backend for a fatigue estimate and alarm demo. Our team was a top-six finalist.</p>
+        <div class="project-tags">
+          <span class="tag">Raspberry Pi</span>
+          <span class="tag">MAX30100</span>
+          <span class="tag">Hardware Integration</span>
+          <span class="tag">Sensor Interfacing</span>
+          <span class="tag">Top 6 / 180 Teams</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+            <img src="../../images/other/cansat_landing.jpg" alt="Atmospheric Probe">
+        </div>
+        <div class="project-title">Atmospheric Data Collection Probe</div>
+        <div class="project-org">Personal Project · Oct 2022 – May 2024</div>
+        <p class="project-desc">Designed, soldered, and programmed 2 atmospheric data collection probes with an onboard turbine for power generation and a LIDAR-driven airbag descent system. Launched to 1km altitude and successfully recovered with minimal damage.</p>
+        <div class="project-tags">
+          <span class="tag">PCB Design</span>
+          <span class="tag">LIDAR</span>
+          <span class="tag">Power Generation</span>
+          <span class="tag">Embedded C</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="../../images/other/FRC.jpg" alt="STRIX Robotics">
+        </div>
+        <div class="project-title">Competitive Robotics Founder — FIRST</div>
+        <div class="project-org">9550 STRIX Robotics · Sep 2021 – Mar 2024</div>
+        <p class="project-desc">Led design and assembly of electromechanical systems — drive base, pivoting arm, and variable-speed launcher — competing against 38 international teams. Founded and grew the team to 25+ members and raised over $20,000 through sponsorships and grants.</p>
+        <div class="project-tags">
+          <span class="tag">Electromechanical</span>
+          <span class="tag">Team Leadership</span>
+          <span class="tag">Sponsorship</span>
+        </div>
+      </div>
+
+    </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="container">
+    <h2>Awards and scholarships</h2>
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-year">2025</div>
+        <div class="award-name">UBC Deputy Vice Chancellor's Scholarship</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2024</div>
+        <div class="award-name">UBC Presidential Scholars Award</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2024</div>
+        <div class="award-name">Beedie Luminaries SHINE Scholarship</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2024</div>
+        <div class="award-name">Young Citizen of the Year Finalist — City of Kelowna</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2>Tools and techniques</h2>
+    <div class="skills-layout">
+      <div class="skill-group">
+        <h3>Electronics &amp; PCB Design</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>PCB design</strong>Altium Designer, KiCad, analog and digital circuits, four-layer layout</li>
+          <li class="skill-item"><strong>RF &amp; interfaces</strong>50 Ω GNSS antenna routing, CAN, USB-C</li>
+          <li class="skill-item"><strong>Prototyping &amp; bring-up</strong>Oscilloscope troubleshooting, fine-pitch SMD rework (QFN, QFP, 0402), SolidWorks, 3D printing</li>
+        </ul>
+        <a class="skill-example" href="#auv-controller">STM32F7 controller board →</a>
+      </div>
+      <div class="skill-group">
+        <h3>Embedded Firmware</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>Microcontrollers</strong>C/C++ on STM32 and ESP32</li>
+          <li class="skill-item"><strong>Peripheral interfaces</strong>DMA, UART, SPI, I²C, sensor and display integration</li>
+          <li class="skill-item"><strong>GNSS &amp; data logging</strong>NMEA parsing, live pace calculation, GPS track logging to internal flash</li>
+        </ul>
+        <a class="skill-example" href="./watch.html">Marathon GPS watch →</a>
+      </div>
+      <div class="skill-group">
+        <h3>Microscopy &amp; Research</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>Fluorescence microscopy</strong>TIRF, DNA-PAINT, single-molecule localization microscopy (SMLM)</li>
+          <li class="skill-item"><strong>Image analysis</strong>Python, SciPy, PyQtGraph, Gaussian fitting, phasor and radial symmetry localization</li>
+          <li class="skill-item"><strong>Sample preparation &amp; design</strong>Gold nanoparticle fiducials, fluidic sample chambers, DNA origami design in caDNAno</li>
+        </ul>
+        <a class="skill-example" href="#research-projects">Microscopy research projects →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div>
+        <h2>Contact</h2>
+        <p class="contact-blurb">For co-op opportunities or questions about my work, you can reach me by email or LinkedIn.</p>
+        <div class="contact-links">
+          <a href="mailto:hasanbm@student.ubc.ca" class="text-link">hasanbm@student.ubc.ca
+          </a>
+
+          <a href="https://www.linkedin.com/in/hasan-moh/" target="_blank" rel="noopener" class="text-link">linkedin.com/in/hasan-moh
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Hasan Mohammad (He/Him)</span>
+  <span>Electrical Engineering — UBC Okanagan</span>
+</footer>
+
+<script>
+  const graphic = document.querySelector('.hero-graphic');
+
+  if (graphic) {
+    const ctx = graphic.getContext('2d');
+
+    if (ctx) {
+      const points = [[54, 442], [107, 409], [219, 426], [306, 383], [389, 315], [366, 265], [410, 188], [408, 101], [369, 54]];
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      for (const [color, lineWidth] of [['#674432', 22], ['#ff7845', 14]]) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.beginPath();
+        ctx.moveTo(...points[0]);
+        for (const point of points.slice(1)) ctx.lineTo(...point);
+        ctx.stroke();
+      }
+    }
+  }
+
+
+  for (const container of document.querySelectorAll('[data-project-image]')) {
+    const img = container.querySelector('img');
+    const show = () => {
+      container.hidden = false;
+      const card = container.closest('[data-image-only-card]');
+      if (card) card.hidden = false;
+    };
+    img.addEventListener('load', show, { once: true });
+    if (img.complete && img.naturalWidth > 0) show();
+  }
+</script>
+</body>
+</html>
