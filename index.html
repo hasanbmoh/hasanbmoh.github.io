@@ -576,6 +576,30 @@ html { scroll-padding-top: 5.5rem; }
 @media (max-width: 480px) {
   html { scroll-padding-top: 10.5rem; }
 }
+.nav-toggle { display: none; }
+@media (max-width: 760px) {
+  html { scroll-padding-top: 4.25rem; }
+  .site-header nav { align-items: center; padding-block: .55rem; gap: .55rem 1rem; }
+  .site-header .nav-links { flex-basis: 100%; }
+  .js-navigation .nav-toggle {
+    display: inline-block;
+    color: var(--text);
+    background: transparent;
+    border: 1px solid var(--brown);
+    padding: .3rem .6rem;
+    font: inherit;
+    cursor: pointer;
+  }
+  .js-navigation .nav-toggle[aria-expanded="false"] + .nav-links { display: none; }
+  .js-navigation .nav-toggle[aria-expanded="true"] + .nav-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .25rem 1rem;
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+  }
+  .js-navigation .nav-links a { display: block; padding-block: .35rem; }
+}
   </style>
 </head>
 <body class="running">
@@ -583,7 +607,8 @@ html { scroll-padding-top: 5.5rem; }
 <header class="site-header">
 <nav aria-label="Portfolio">
   <a href="#hero" class="nav-logo">Hasan Mohammad</a>
-  <ul class="nav-links">
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="portfolio-links">Menu</button>
+  <ul class="nav-links" id="portfolio-links">
     <li><a href="#about">About</a></li>
     <li><a href="#experience">Experience</a></li>
     <li><a href="#projects">Projects</a></li>
@@ -1043,6 +1068,28 @@ html { scroll-padding-top: 5.5rem; }
 </footer>
 
 <script>
+  const siteNav = document.querySelector('.site-header nav');
+  const navToggle = siteNav.querySelector('.nav-toggle');
+  const portfolioLinks = document.getElementById('portfolio-links');
+
+  function closePortfolioMenu() {
+    navToggle.setAttribute('aria-expanded', 'false');
+  }
+
+  navToggle.addEventListener('click', () => {
+    const expanded = navToggle.getAttribute('aria-expanded') === 'true';
+    navToggle.setAttribute('aria-expanded', String(!expanded));
+  });
+  portfolioLinks.addEventListener('click', (event) => {
+    if (event.target.closest('a')) closePortfolioMenu();
+  });
+  siteNav.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+      closePortfolioMenu();
+      navToggle.focus();
+    }
+  });
+  siteNav.classList.add('js-navigation');
   const graphic = document.querySelector('.hero-graphic');
 
   if (graphic) {

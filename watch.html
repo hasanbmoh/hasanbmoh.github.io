@@ -127,7 +127,15 @@
     }
     .project-shortcuts a:hover { text-decoration: underline; }
     @media (max-width: 520px) {
-      html { scroll-padding-top: 8rem; }
+      html { scroll-padding-top: 4.25rem; }
+      .project-navigation nav {
+        width: calc(100% - 1.25rem);
+        padding-block: .55rem;
+        gap: .25rem .45rem;
+      }
+      .project-navigation a { font-size: .74rem; }
+      .project-shortcuts { gap: .3rem; }
+      .project-shortcuts a { border-inline-start-width: 3px; padding-inline: .35rem .15rem; }
     }
   </style>
 </head>
