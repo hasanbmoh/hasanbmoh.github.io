@@ -29,7 +29,7 @@
       font-family: var(--sans);
       font-weight: 400;
       line-height: 1.7;
-      overflow-x: hidden;
+      overflow-x: clip;
     }
 
     /* NAV */
@@ -556,11 +556,32 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
   text-decoration: none;
 }
 .watch-project-link:hover { text-decoration: underline; }
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--surface);
+}
+html { scroll-padding-top: 5.5rem; }
+.nav-links .nav-project {
+  display: inline-block;
+  border-inline-start: 4px solid var(--orange);
+  padding-inline-start: .65rem;
+  color: var(--text);
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  html { scroll-padding-top: 8.5rem; }
+}
+@media (max-width: 480px) {
+  html { scroll-padding-top: 10.5rem; }
+}
   </style>
 </head>
 <body class="running">
 
-<nav>
+<header class="site-header">
+<nav aria-label="Portfolio">
   <a href="#hero" class="nav-logo">Hasan Mohammad</a>
   <ul class="nav-links">
     <li><a href="#about">About</a></li>
@@ -569,8 +590,10 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
     <li><a href="#awards">Awards</a></li>
     <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
+    <li><a class="nav-project" href="./watch.html">Watch project</a></li>
   </ul>
 </nav>
+</header>
 
 <!-- HERO -->
 <section id="hero">

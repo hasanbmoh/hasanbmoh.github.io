@@ -108,14 +108,39 @@
       .log-entry > p + p, .log-entry > .design-figure { grid-column: auto; }
     }
 
+    html { scroll-padding-top: 5rem; }
+    .project-navigation {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .project-navigation nav { align-items: center; }
+    .project-shortcuts { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .project-shortcuts a {
+      border-inline-start: 4px solid var(--orange);
+      padding-inline: .65rem .4rem;
+      color: var(--text);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .project-shortcuts a:hover { text-decoration: underline; }
+    @media (max-width: 520px) {
+      html { scroll-padding-top: 8rem; }
+    }
   </style>
 </head>
 <body>
-  <nav class="wrap" aria-label="Portfolio">
+  <div class="project-navigation">
+  <nav class="wrap" aria-label="Watch project navigation">
     <a href="./index.html#projects">&larr; Back to projects</a>
-    <a href="#gallery">Build gallery &darr;</a>
-    <a href="#build-log">Build log &darr;</a>
+    <div class="project-shortcuts">
+      <a href="#gallery">Build gallery &darr;</a>
+      <a href="#build-log">Build log &darr;</a>
+    </div>
   </nav>
+  </div>
   <main>
     <header>
       <div class="wrap hero-layout">
