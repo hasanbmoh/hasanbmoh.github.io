@@ -177,6 +177,9 @@
       position: relative; overflow: hidden;
     }
     .project-img img { width: 100%; height: 100%; /*object-fit: cover; position: absolute; inset: 0;*/display: block; }
+    .project-img[hidden] { display: none; }
+    .research-media { aspect-ratio: 16 / 9; }
+    .research-media img { object-fit: contain; }
     .project-img .img-icon { font-size: 1.5rem; }
     .project-eyebrow { font-family: var(--mono); font-size: 0.65rem; color: var(--accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.5rem; }
     .project-title { font-family: var(--serif); font-size: 1.2rem; margin-bottom: 0.4rem; }
@@ -198,9 +201,10 @@
     .skills-layout { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2.5rem; }
     .skill-group h3 { font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 1.2rem; display: flex; align-items: center; gap: 0.6rem; }
     .skill-group h3::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-    .skill-item { display: flex; justify-content: space-between; align-items: center; padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; gap: 1rem; }
-    .skill-bar-wrap { width: 80px; height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; flex-shrink: 0; }
-    .skill-bar { height: 100%; background: var(--accent); border-radius: 2px; }
+    .skill-list { list-style: none; }
+    .skill-item { padding: 0.65rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .skill-item strong { display: block; font-weight: 500; }
+    .skill-example { display: inline-block; margin-top: 1rem; color: var(--accent); font-size: 0.82rem; text-underline-offset: 0.2em; }
 
     /* CONTACT */
     #contact { background: var(--text); color: var(--bg); }
@@ -259,7 +263,7 @@
   <div class="hero-inner">
     <div class="hero-tag">Electrical Engineering · UBC Okanagan</div>
     <h1>Hasan <em>Mohammad</em></h1>
-    <p class="hero-sub">Building precision electronics — from nanoscale bioelectronics research to autonomous underwater vehicles competing on the world stage.</p>
+    <p class="hero-sub">Building precision electronics — from single-molecule microscopy to autonomous underwater vehicles competing on the world stage.</p>
     <div class="hero-cta">
       <a href="#projects" class="btn btn-primary">View Projects</a>
       <a href="https://www.linkedin.com/in/hasan-moh/" target="_blank" class="btn btn-ghost">LinkedIn →</a>
@@ -282,7 +286,7 @@
         <p class="section-label">About Me</p>
         <h2>Precision engineering at the <em style="font-style:italic;font-family:var(--serif)">nanoscale</em> and beyond.</h2>
         <p>I'm a second-year Electrical Engineering student at UBC Okanagan with a passion for embedded systems, PCB design, and pushing hardware to its limits. From correcting nanoscale drift in DNA imaging to leading a globally competitive robotics team, I thrive where the margin for error is measured in microns.</p>
-        <p>Currently serving as Electrical Lead at Okanagan Marine Robotics, where our autonomous underwater vehicle placed 11th globally (2nd in Canada) at RoboSub 2025. I also work as a Research Assistant in the UBC Molecular Data Storage Lab, developing precision Python tooling for AFM-based nanoscale imaging.</p>
+        <p>Currently serving as Electrical Lead at Okanagan Marine Robotics, where our autonomous underwater vehicle placed 11th globally (2nd in Canada) at RoboSub 2025. I also work as a Research Assistant in the UBC Molecular Data Storage Lab, developing drift correction software and sample preparation methods for single-molecule fluorescence microscopy.</p>
         <p>Actively seeking co-op opportunities in embedded systems, power electronics, or hardware design.</p>
         <div class="about-stats">
           <div>
@@ -314,9 +318,9 @@
         <div class="exp-date">Oct 2024 – Present</div>
         <div class="exp-role">Research Assistant · Kelowna, BC</div>
         <ul class="exp-bullets">
-          <li>Designed and validated fluidic chambers for AFM-based characterization of DNA origami, improving imaging stability at ~20nm resolution</li>
-          <li>Developed Python-based program to quantify and correct nanoscale drift in DNA imaging to &gt;10nm accuracy</li>
-          <li>Conducted literature review and experimental planning for nanoscale bioelectronic systems, presenting findings to guide research directions</li>
+          <li>Developed Python software for real-time drift estimation in single-molecule localization microscopy and presented it at Frontiers in Biophysics 2026</li>
+          <li>Evaluated gold nanoparticle fiducials for multi-hour DNA-PAINT imaging and designed a low-volume TIRF sample chamber</li>
+          <li>Designed a six-helix DNA origami tube in caDNAno</li>
           <li>Created engineering drawings and collaborated with technicians to fabricate parts with 0.067mm precision</li>
         </ul>
       </div>
@@ -341,6 +345,93 @@
   <div class="container">
     <p class="section-label">Projects</p>
     <h2>Things I've <em style="font-family:var(--serif);font-style:italic">built.</em></h2>
+
+    <p class="section-sublabel">Personal Hardware</p>
+      <div class="project-card">
+        <div class="project-img" data-project-image hidden>
+          <a href="./watch.html" style="width:100%">
+            <img src="images/watch/watch-front.jpg" alt="Front view of the assembled GPS watch" decoding="async" style="max-height:24rem;object-fit:contain">
+          </a>
+        </div>
+        <div class="project-title">Marathon GPS Running Watch</div>
+        <div class="project-org">Independent Project · September 2026</div>
+        <p class="project-desc">Built a GPS watch around a custom 35 × 45 mm four-layer PCB with an STM32U385 microcontroller, a MAX-M10S GNSS receiver, and a 50 Ω antenna feed. Wrote C/C++ firmware for live pace and microSD logging and packaged the electronics in a 3D-printed case. Measured about 14 hours of battery life with GNSS active and wore the watch for the Kelowna Marathon (3:55:15).</p>
+        <div class="project-tags">
+          <span class="tag">PCB Design</span>
+          <span class="tag">STM32</span>
+          <span class="tag">GNSS</span>
+          <span class="tag">Embedded C/C++</span>
+          <span class="tag">RF Layout</span>
+        </div>
+        <a class="btn btn-ghost" href="./watch.html" style="margin-top: 1rem;">View watch project →</a>
+      </div>
+
+    <hr class="section-divider">
+
+    <!-- LAB PROJECTS -->
+    <p class="section-sublabel" id="research-projects" style="scroll-margin-top: 6rem">UBC Molecular Data Storage Lab</p>
+    <div class="projects-grid--2" style="margin-bottom:3rem;">
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="images/research/drift-correction.png" alt="Screenshot of the drift correction interface" decoding="async">
+        </div>
+        <div class="project-title">Real-Time Drift Correction for Single-Molecule Microscopy</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · Presented August 2026</div>
+        <p class="project-desc">Built a Python and PyQtGraph interface that tracks gold nanoparticle fiducials to estimate drift during image acquisition. Compared Gaussian, phasor, and radial symmetry localization methods and presented the work at Frontiers in Biophysics 2026. Closed-loop microscope stage integration is in progress.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyQtGraph</span>
+          <span class="tag">SMLM</span>
+          <span class="tag">Image Analysis</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="images/research/dna-paint-fiducials.png" alt="Microscopy image of gold nanoparticle fiducials" decoding="async">
+        </div>
+        <div class="project-title">Gold Nanoparticle Fiducials for DNA-PAINT</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · Manuscript in Preparation</div>
+        <p class="project-desc">Tested gold nanoparticle attachment methods for tracking drift during two- to three-hour DNA-PAINT acquisitions. Compared formulations for marker adhesion, DNA-PAINT blinking, and measured image resolution. Contributed to the manuscript draft.</p>
+        <div class="project-tags">
+          <span class="tag">DNA-PAINT</span>
+          <span class="tag">Gold Nanoparticles</span>
+          <span class="tag">Fluorescence Microscopy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="images/research/tirf-chamber.jpg" alt="Fabricated TIRF microscope sample chamber" decoding="async">
+        </div>
+        <div class="project-title">TIRF Microscope Sample Chamber</div>
+        <div class="project-org">UBC Molecular Data Storage Lab</div>
+        <p class="project-desc">Designed and fabricated a sealed fluidic chamber for imaging DNA origami by total internal reflection fluorescence microscopy. The chamber was designed to reduce sample volume, simplify handling, and limit evaporation and thermal drift during long acquisitions.</p>
+        <div class="project-tags">
+          <span class="tag">Fluidic Design</span>
+          <span class="tag">Mechanical Design</span>
+          <span class="tag">TIRF Microscopy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="images/research/dna-origami-tube.png" alt="Design render of the six-helix DNA origami tube" decoding="async">
+        </div>
+        <div class="project-title">Six-Helix DNA Origami Tube</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · In Progress</div>
+        <p class="project-desc">Designed a six-helix DNA origami tube in caDNAno, laying out staples and crossovers. Exploring biotin functionalization and evaluating the design with oxDNA.</p>
+        <div class="project-tags">
+          <span class="tag">DNA Origami</span>
+          <span class="tag">caDNAno</span>
+          <span class="tag">oxDNA</span>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="section-divider">
 
     <!-- AUV FLAGSHIP -->
     <p class="section-sublabel">Okanagan Marine Robotics</p>
@@ -368,7 +459,7 @@
 
     <!-- AUV SUB-PROJECTS -->
     <div class="projects-grid" style="margin-bottom: 3rem;">
-      <div class="project-card">
+      <div class="project-card" id="auv-controller" style="scroll-margin-top: 6rem">
         <div class="project-img">
           <img src="stm32_board.png" alt="STM32F7 Main Controller PCB — Altium Render">
         </div>
@@ -486,49 +577,6 @@
 
     <hr class="section-divider">
 
-    <!-- LAB PROJECTS -->
-    <p class="section-sublabel">UBC Molecular Data Storage Lab</p>
-    <div class="projects-grid--2" style="margin-bottom:3rem;">
-
-      <div class="project-card">
-        <div class="project-img">
-          <!-- Replace with: <img src="tirf-chamber.jpg" alt="TIRF Microscope Chamber"> -->
-          <span class="img-icon">🧫</span>
-          <span>Add chamber photo</span>
-        </div>
-        <div class="project-title">TIRF Microscope Sample Chamber</div>
-        <div class="project-org">UBC Molecular Data Storage Lab · Oct 2024 – Present</div>
-        <p class="project-desc">Designed and fabricated a custom fluidic chamber for TIRF microscopy imaging of DNA origami samples. The chamber pushes liquid through in a controlled flow to uniformly coat all areas of the glass surface, while maintaining a sealed environment to prevent evaporation over multi-hour acquisitions — enabling stable, repeatable imaging at ~20nm resolution.</p>
-        <div class="project-tags">
-          <span class="tag">Microfluidics</span>
-          <span class="tag">Mechanical Design</span>
-          <span class="tag">TIRF Microscopy</span>
-          <span class="tag">DNA Origami</span>
-          <span class="tag">Precision Fabrication</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img">
-          <!-- Replace with: <img src="drift-correction.jpg" alt="Drift Correction"> -->
-          <span class="img-icon">🔬</span>
-          <span>Add project photo</span>
-        </div>
-        <div class="project-title">Nanoscale Drift Correction Program</div>
-        <div class="project-org">UBC Molecular Data Storage Lab · Sep – Dec 2025</div>
-        <p class="project-desc">Gaussian fitting to localize gold fiducial markers on DNA samples with &lt;10nm precision. Interfaced with microscope camera and stage hardware to correct drift in real time and created a protocol to adhere fiducial markers to DNA origami samples over 3-hour acquisitions.</p>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">Gaussian Fitting</span>
-          <span class="tag">AFM / Microscopy</span>
-          <span class="tag">Hardware Interface</span>
-        </div>
-      </div>
-
-    </div>
-
-    <hr class="section-divider">
-
     <!-- OTHER PROJECTS -->
     <p class="section-sublabel">Other Projects</p>
     <div class="projects-grid">
@@ -613,27 +661,34 @@
 <section id="skills">
   <div class="container">
     <p class="section-label">Skills</p>
-    <h2>Tools &amp; <em style="font-family:var(--serif);font-style:italic">Technologies.</em></h2>
+    <h2>Tools &amp; <em style="font-family:var(--serif);font-style:italic">Techniques.</em></h2>
     <div class="skills-layout">
       <div class="skill-group">
-        <h3>Electronic &amp; Embedded</h3>
-        <div class="skill-item">Analog/Digital Circuit Design <span class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></span></div>
-        <div class="skill-item">STM32 / ESP32 Development <span class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></span></div>
-        <div class="skill-item">Fine Pitch SMD Soldering <span class="skill-bar-wrap"><div class="skill-bar" style="width:92%"></div></span></div>
-        <div class="skill-item">Oscilloscope / Instruments <span class="skill-bar-wrap"><div class="skill-bar" style="width:90%"></div></span></div>
+        <h3>Electronics &amp; PCB Design</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>PCB design</strong>Altium Designer, KiCad, analog and digital circuits, four-layer layout</li>
+          <li class="skill-item"><strong>RF &amp; interfaces</strong>50 Ω GNSS antenna routing, CAN, USB-C</li>
+          <li class="skill-item"><strong>Prototyping &amp; bring-up</strong>Oscilloscope troubleshooting, fine-pitch SMD rework (QFN, QFP, 0402), SolidWorks, 3D printing</li>
+        </ul>
+        <a class="skill-example" href="#auv-controller">STM32F7 controller board →</a>
       </div>
       <div class="skill-group">
-        <h3>Design Tools</h3>
-        <div class="skill-item">Altium Designer <span class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></span></div>
-        <div class="skill-item">KiCad (Schematic &amp; PCB) <span class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></span></div>
-        <div class="skill-item">SolidWorks &amp; FEA <span class="skill-bar-wrap"><div class="skill-bar" style="width:75%"></div></span></div>
-        <div class="skill-item">Version Control / GitHub <span class="skill-bar-wrap"><div class="skill-bar" style="width:82%"></div></span></div>
+        <h3>Embedded Firmware</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>Microcontrollers</strong>C/C++ on STM32 and ESP32</li>
+          <li class="skill-item"><strong>Peripheral interfaces</strong>DMA, UART, SPI, I²C, sensor and display integration</li>
+          <li class="skill-item"><strong>GNSS &amp; data logging</strong>NMEA parsing, live pace calculation, microSD logging</li>
+        </ul>
+        <a class="skill-example" href="./watch.html">Marathon GPS watch →</a>
       </div>
       <div class="skill-group">
-        <h3>Programming &amp; Analysis</h3>
-        <div class="skill-item">C++ Embedded Programming <span class="skill-bar-wrap"><div class="skill-bar" style="width:88%"></div></span></div>
-        <div class="skill-item">Python <span class="skill-bar-wrap"><div class="skill-bar" style="width:85%"></div></span></div>
-        <div class="skill-item">MATLAB &amp; Simulink <span class="skill-bar-wrap"><div class="skill-bar" style="width:80%"></div></span></div>
+        <h3>Microscopy &amp; Research</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>Fluorescence microscopy</strong>TIRF, DNA-PAINT, single-molecule localization microscopy (SMLM)</li>
+          <li class="skill-item"><strong>Image analysis</strong>Python, SciPy, PyQtGraph, Gaussian fitting, phasor and radial symmetry localization</li>
+          <li class="skill-item"><strong>Sample preparation &amp; design</strong>Gold nanoparticle fiducials, fluidic sample chambers, DNA origami design in caDNAno</li>
+        </ul>
+        <a class="skill-example" href="#research-projects">Microscopy research projects →</a>
       </div>
     </div>
   </div>
@@ -699,4 +754,17 @@
     reveals.forEach(el => {
       el.style.opacity = '0';
       el.style.transform = 'translateY(20px)';
-      el.style.transition = 'opacity 0.6s ease, tr
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+      observer.observe(el);
+    });
+  }
+
+  for (const container of document.querySelectorAll('[data-project-image]')) {
+    const img = container.querySelector('img');
+    const show = () => { container.hidden = false; };
+    img.addEventListener('load', show, { once: true });
+    if (img.complete && img.naturalWidth > 0) show();
+  }
+</script>
+</body>
+</html>
