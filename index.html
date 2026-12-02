@@ -528,6 +528,18 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
   .running .hero-art { justify-self: center; }
 }
 
+.watch-project-link {
+  align-self: flex-start;
+  margin-top: 1rem;
+  padding: .6rem .95rem;
+  background: var(--orange);
+  color: var(--text);
+  border: 1px solid var(--brown);
+  box-shadow: 3px 3px var(--brown);
+  font-weight: 700;
+  text-decoration: none;
+}
+.watch-project-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body class="running">
@@ -575,7 +587,7 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
       </div>
       <div class="about-stats">
           <div>
-            <div class="stat-num">92%</div>
+            <div class="stat-num">91.3%</div>
             <div class="stat-label">CGPA</div>
           </div>
           <div>
@@ -583,8 +595,8 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
             <div class="stat-label">At RoboSub 2025</div>
           </div>
           <div>
-            <div class="stat-num">300+</div>
-            <div class="stat-label">Students Reached</div>
+            <div class="stat-num">800+</div>
+            <div class="stat-label">Students Reached through Outreach</div>
           </div>
         </div>
     </div>
@@ -597,17 +609,6 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
     <h2>Experience</h2>
     <div class="exp-list">
       <div class="exp-card">
-        <div class="exp-org">UBC Molecular Data Storage Lab</div>
-        <div class="exp-date">Oct 2024 – Present</div>
-        <div class="exp-role">Research Assistant · Kelowna, BC</div>
-        <ul class="exp-bullets">
-          <li>Developed Python software for real-time drift estimation in single-molecule localization microscopy and presented it at Frontiers in Biophysics 2026</li>
-          <li>Evaluated gold nanoparticle fiducials for multi-hour DNA-PAINT imaging and designed a low-volume TIRF sample chamber</li>
-          <li>Designed a six-helix DNA origami tube in caDNAno</li>
-          <li>Created engineering drawings and collaborated with technicians to fabricate parts with 0.067mm precision</li>
-        </ul>
-      </div>
-      <div class="exp-card">
         <div class="exp-org">Okanagan Marine Robotics</div>
         <div class="exp-date">Sept 2024 – Present</div>
         <div class="exp-role">Electrical Lead · Engineering Design Team</div>
@@ -617,6 +618,17 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
           <li>Debugged and validated power and communication subsystems across 12 PCBs using oscilloscopes and firmware-level diagnostics</li>
           <li>Led design of the 2025 electrical suite — 7 PCBs including killswitch, power distribution, servo control, and STM32 main controller</li>
           <li>System achieved 11th place out of 58 international teams (2nd in Canada) at RoboSub competition</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-org">UBC Molecular Data Storage Lab</div>
+        <div class="exp-date">Oct 2024 – Present</div>
+        <div class="exp-role">Research Assistant · Kelowna, BC</div>
+        <ul class="exp-bullets">
+          <li>Developed Python software for real-time drift estimation in single-molecule localization microscopy and presented it at Frontiers in Biophysics 2026</li>
+          <li>Evaluated gold nanoparticle fiducials for multi-hour DNA-PAINT imaging and designed a low-volume TIRF sample chamber</li>
+          <li>Designed a six-helix DNA origami tube in caDNAno</li>
+          <li>Created engineering drawings and collaborated with technicians to fabricate parts with 0.067mm precision</li>
         </ul>
       </div>
     </div>
@@ -646,75 +658,8 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
           <span class="tag">Embedded C/C++</span>
           <span class="tag">RF Layout</span>
         </div>
-        <a class="btn btn-ghost" href="./watch.html">View watch project →</a>
+        <a class="watch-project-link" href="./watch.html">View watch project →</a>
       </div>
-    </div>
-      </div>
-    </div>
-
-<!-- LAB PROJECTS -->
-    <div class="project-group">
-      <p class="section-sublabel" id="research-projects" style="scroll-margin-top: 6rem">UBC Molecular Data Storage Lab</p>
-      <div class="project-group-body">
-    <div class="projects-grid--2" style="margin-bottom:3rem;">
-
-      <div class="project-card">
-        <div class="project-img research-media" data-project-image hidden>
-          <img src="images/research/drift-correction.png" alt="Screenshot of the drift correction interface" decoding="async">
-        </div>
-        <div class="project-title">Real-Time Drift Correction for Single-Molecule Microscopy</div>
-        <div class="project-org">UBC Molecular Data Storage Lab · Presented August 2026</div>
-        <p class="project-desc">Built a Python and PyQtGraph interface that tracks gold nanoparticle fiducials to estimate drift during image acquisition. Compared Gaussian, phasor, and radial symmetry localization methods and presented the work at Frontiers in Biophysics 2026. Closed-loop microscope stage integration is in progress.</p>
-        <div class="project-tags">
-          <span class="tag">Python</span>
-          <span class="tag">PyQtGraph</span>
-          <span class="tag">SMLM</span>
-          <span class="tag">Image Analysis</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img research-media" data-project-image hidden>
-          <img src="images/research/dna-paint-fiducials.png" alt="Microscopy image of gold nanoparticle fiducials" decoding="async">
-        </div>
-        <div class="project-title">Gold Nanoparticle Fiducials for DNA-PAINT</div>
-        <div class="project-org">UBC Molecular Data Storage Lab · Manuscript in Preparation</div>
-        <p class="project-desc">Tested gold nanoparticle attachment methods for tracking drift during two- to three-hour DNA-PAINT acquisitions. Compared formulations for marker adhesion, DNA-PAINT blinking, and measured image resolution. Contributed to the manuscript draft.</p>
-        <div class="project-tags">
-          <span class="tag">DNA-PAINT</span>
-          <span class="tag">Gold Nanoparticles</span>
-          <span class="tag">Fluorescence Microscopy</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img research-media" data-project-image hidden>
-          <img src="images/research/tirf-chamber.png" alt="Fabricated TIRF microscope sample chamber" decoding="async">
-        </div>
-        <div class="project-title">TIRF Microscope Sample Chamber</div>
-        <div class="project-org">UBC Molecular Data Storage Lab</div>
-        <p class="project-desc">Designed and fabricated a sealed fluidic chamber for imaging DNA origami by total internal reflection fluorescence microscopy. The chamber was designed to reduce sample volume, simplify handling, and limit evaporation and thermal drift during long acquisitions.</p>
-        <div class="project-tags">
-          <span class="tag">Fluidic Design</span>
-          <span class="tag">Mechanical Design</span>
-          <span class="tag">TIRF Microscopy</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-img research-media" data-project-image hidden>
-          <img src="images/research/dna-origami-tube.png" alt="Design render of the six-helix DNA origami tube" decoding="async">
-        </div>
-        <div class="project-title">Six-Helix DNA Origami Tube</div>
-        <div class="project-org">UBC Molecular Data Storage Lab · In Progress</div>
-        <p class="project-desc">Designed a six-helix DNA origami tube in caDNAno, laying out staples and crossovers. Exploring biotin functionalization and evaluating the design with oxDNA.</p>
-        <div class="project-tags">
-          <span class="tag">DNA Origami</span>
-          <span class="tag">caDNAno</span>
-          <span class="tag">oxDNA</span>
-        </div>
-      </div>
-
     </div>
       </div>
     </div>
@@ -781,6 +726,73 @@ footer { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.5rem 
         </div>
       </div>
 
+
+    </div>
+      </div>
+    </div>
+
+<!-- LAB PROJECTS -->
+    <div class="project-group">
+      <p class="section-sublabel" id="research-projects" style="scroll-margin-top: 6rem">UBC Molecular Data Storage Lab</p>
+      <div class="project-group-body">
+    <div class="projects-grid--2" style="margin-bottom:3rem;">
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="images/research/drift-correction.png" alt="Screenshot of the drift correction interface" decoding="async">
+        </div>
+        <div class="project-title">Real-Time Drift Correction for Single-Molecule Microscopy</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · Presented August 2026</div>
+        <p class="project-desc">Built a Python and PyQtGraph interface that tracks gold nanoparticle fiducials to estimate drift during image acquisition. Compared Gaussian, phasor, and radial symmetry localization methods and presented the work at Frontiers in Biophysics 2026. Closed-loop microscope stage integration is in progress.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyQtGraph</span>
+          <span class="tag">SMLM</span>
+          <span class="tag">Image Analysis</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="images/research/dna-paint-fiducials.png" alt="Microscopy image of gold nanoparticle fiducials" decoding="async">
+        </div>
+        <div class="project-title">Gold Nanoparticle Fiducials for DNA-PAINT</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · Manuscript in Preparation</div>
+        <p class="project-desc">Tested gold nanoparticle attachment methods for tracking drift during two- to three-hour DNA-PAINT acquisitions. Compared formulations for marker adhesion, DNA-PAINT blinking, and measured image resolution. Contributed to the manuscript draft.</p>
+        <div class="project-tags">
+          <span class="tag">DNA-PAINT</span>
+          <span class="tag">Gold Nanoparticles</span>
+          <span class="tag">Fluorescence Microscopy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="images/research/tirf-chamber.png" alt="Fabricated TIRF microscope sample chamber" decoding="async">
+        </div>
+        <div class="project-title">TIRF Microscope Sample Chamber</div>
+        <div class="project-org">UBC Molecular Data Storage Lab</div>
+        <p class="project-desc">Designed and fabricated a sealed fluidic chamber for imaging DNA origami by total internal reflection fluorescence microscopy. The chamber was designed to reduce sample volume, simplify handling, and limit evaporation and thermal drift during long acquisitions.</p>
+        <div class="project-tags">
+          <span class="tag">Fluidic Design</span>
+          <span class="tag">Mechanical Design</span>
+          <span class="tag">TIRF Microscopy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="images/research/dna-origami-tube.png" alt="Design render of the six-helix DNA origami tube" decoding="async">
+        </div>
+        <div class="project-title">Six-Helix DNA Origami Tube</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · In Progress</div>
+        <p class="project-desc">Designed a six-helix DNA origami tube in caDNAno, laying out staples and crossovers. Exploring biotin functionalization and evaluating the design with oxDNA.</p>
+        <div class="project-tags">
+          <span class="tag">DNA Origami</span>
+          <span class="tag">caDNAno</span>
+          <span class="tag">oxDNA</span>
+        </div>
+      </div>
 
     </div>
       </div>

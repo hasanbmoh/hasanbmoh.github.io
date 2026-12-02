@@ -92,6 +92,8 @@
     }
     .log-entry h3 { margin: 0; color: var(--accent); font: 500 .9rem/1.5 var(--mono); }
     .log-entry p { margin-bottom: 0; max-width: 70ch; }
+    .log-entry ul { margin: 0; max-width: 70ch; padding-inline-start: 1.15rem; }
+    .log-entry li + li { margin-top: .35rem; }
     .log-entry > p + p { grid-column: 2; }
     .parts { width: min(100%, 42rem); margin-top: .9rem; border-collapse: collapse; font-size: .9rem; }
     .parts caption { text-align: left; color: var(--muted); margin-bottom: .4rem; }
@@ -152,7 +154,7 @@
         <div class="race-gallery">
           <figure class="route-map">
             <a href="images/watch/watch-strava-map.png"><img src="images/watch/watch-strava-map.png" alt="Strava map of the Kelowna Marathon route" loading="lazy" decoding="async"></a>
-            <figcaption>Kelowna Marathon route on Strava</figcaption>
+            <figcaption>GPS track recorded by the watch and uploaded to Strava</figcaption>
           </figure>
           <figure class="race-photo">
             <a href="images/watch/watch-event-wrist.jpg"><img src="images/watch/watch-event-wrist.jpg" alt="Assembled watch worn on the wrist at the outdoor event" loading="lazy" decoding="async"></a>
@@ -226,6 +228,18 @@
       <div class="log-entry">
         <h3>September 28 &middot; Marathon</h3>
         <p>I finished the build about eight hours before the start and wore it for the Kelowna Marathon. I finished in 3:55:15. I measured about 14 hours of runtime with GNSS active.</p>
+        <p>The watch recorded the first 2.5 hours of the marathon. It lost its GPS fix at 29.5 km while I was running next to a mountain and couldn&rsquo;t get it back while I was moving. It got a fix again as soon as I stopped running.</p>
+      </div>
+      <div class="log-entry">
+        <h3>Plans for V2</h3>
+        <ul>
+          <li>Add sensors for heart rate and blood oxygen.</li>
+          <li>Turn the microSD socket around so the card can slide in.</li>
+          <li>Add Bluetooth or Wi-Fi so I can pull runs off the watch more easily. If I can make the upload work, I&rsquo;d like it to sync to Strava automatically.</li>
+          <li>Shrink the PCB and make the watch smaller overall.</li>
+          <li>Tighten the case clearances and redesign the watchband attachment. I left extra room in V1 because I only had one chance to print the case.</li>
+          <li>Try pogo pins for SWD programming so I can program the board without soldering wires to it.</li>
+        </ul>
       </div>
       <p class="log-sources"><a href="https://github.com/hasanbmoh/Run_Watch/blob/main/Planning.md">Planning notes</a> &middot; <a href="https://github.com/hasanbmoh/Run_Watch/blob/main/Hardware_Selection.md">Hardware selection notes</a> &middot; <a href="https://github.com/hasanbmoh/Run_Watch/commits/main/">Commit history</a></p>
     </section>
