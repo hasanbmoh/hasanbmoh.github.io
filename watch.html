@@ -7,62 +7,108 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: light; --bg: #F7F5F0; --text: #1A1714; --muted: #605954; --accent: #2B5CE6; --border: #E2DED8; }
+    :root {
+      color-scheme: light;
+      --paper: #ebe2d3;
+      --surface: #f8f0e2;
+      --text: #2e261e;
+      --muted: #5b5045;
+      --accent: #9e310b;
+      --orange: #ff7845;
+      --brown: #674432;
+      --border: #bcae9b;
+      --serif: "DM Serif Display", Georgia, serif;
+      --mono: "DM Mono", monospace;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.65 "DM Sans", sans-serif; }
-    nav, main { width: min(1100px, calc(100% - 2.5rem)); margin-inline: auto; }
-    nav { padding-block: 1.25rem; border-bottom: 1px solid var(--border); }
-    a { color: var(--accent); text-underline-offset: .25em; }
-    nav a, .label, figcaption, dt { font-family: "DM Mono", monospace; font-size: .8rem; }
-    header { padding-block: clamp(2.25rem, 7vw, 5rem) 2rem; }
+    body { margin: 0; background: var(--surface); color: var(--text); font: 400 1rem/1.65 "DM Sans", sans-serif; }
+    .wrap { width: min(1100px, calc(100% - 3rem)); margin-inline: auto; }
+    nav { display: flex; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding-block: 1rem; }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    nav a, .label, figcaption, dt { font: .82rem/1.5 var(--mono); }
+    header { background: linear-gradient(110deg, var(--surface) 70%, var(--orange) 70%); border-block: 4px solid var(--brown); padding-block: clamp(2.5rem, 6vw, 5rem); }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, .85fr); align-items: center; gap: clamp(2rem, 5vw, 5rem); }
     .label { color: var(--accent); }
-    h1, h2, dd { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; line-height: 1.1; }
-    h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); max-width: 13ch; margin: .4rem 0 1rem; }
-    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-block: 0 .75rem; }
-    p { margin-block: 0 1rem; max-width: 68ch; }
-    .intro, .details p, figcaption { color: var(--muted); }
-    .intro { font-size: 1.12rem; }
-    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); margin: 1rem 0 2.5rem; border-block: 1px solid var(--border); gap: 1rem; padding: 1rem 0; }
-    dd { margin: 0; font-size: 1.65rem; }
-    dt { margin-top: .25rem; color: var(--muted); }
-    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
-    figure { margin: 0; border: 1px solid var(--border); background: white; }
-    figure:first-of-type { grid-column: 1 / -1; }
-    figure a { display: block; background: #EEEBE6; }
-    figure img { display: block; width: 100%; height: clamp(12rem, 42vw, 22rem); object-fit: contain; }
-    figure:first-of-type img { height: clamp(15rem, 50vw, 36rem); }
-    figcaption { padding: .65rem 1rem; }
-    .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2rem; margin-block: 3rem; }
-    @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }
+    h1, h2, dd { font: 400 1em/1.05 var(--serif); }
+    h1 { font-size: clamp(2.75rem, 6.5vw, 6.3rem); letter-spacing: -.055em; margin: .45rem 0 1.2rem; }
+    h1 em { display: block; color: var(--accent); }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); margin-block: 0 .75rem; }
+    p { margin-block: 0 1rem; max-width: 62ch; }
+    .intro { font-size: 1.1rem; }
+    header figure { position: relative; width: min(100%, 350px); justify-self: center; padding: 7px 7px 0; border: 1px solid var(--brown); background: var(--surface); box-shadow: 5px 6px var(--brown); transform: rotate(2deg); }
+    header figure::before { content: ''; position: absolute; top: -9px; left: 32%; width: 36%; height: 19px; background: #ff7845e8; transform: rotate(-7deg); pointer-events: none; }
+    header img { aspect-ratio: 4 / 5; object-fit: cover; object-position: center 65%; }
+    .specs { background: #e9dbc7; border-bottom: 1px solid var(--border); }
+    dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem 1.25rem; margin-block: 0; padding-block: 1.15rem; }
+    dd { margin: .35rem 0 0; font-size: clamp(1.25rem, 3vw, 2rem); color: var(--accent); }
+    dt, figcaption, .details p { color: var(--muted); }
+    .details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem; padding-block: 3rem; }
+    .details section { border-top: 1px dashed var(--brown); padding-top: .85rem; }
+    .details h2 { font-size: 1.65rem; }
+    .details p { margin-bottom: 0; }
+    #gallery { background: radial-gradient(#76543e26 .8px, transparent .8px) 0 0 / 14px 14px, var(--paper); border-block: 1px solid var(--border); padding-block: 2.5rem 3.5rem; }
+    #gallery h2 { border-bottom: 2px solid var(--brown); padding-bottom: .6rem; }
+    .race-gallery, .gallery { display: grid; gap: clamp(.85rem, 2vw, 1.3rem); }
+    .race-gallery { grid-template-columns: minmax(0, 1.12fr) minmax(0, .74fr); margin-bottom: 1.35rem; }
+    .gallery { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    figure { margin: 0; }
+    .race-gallery figure, .gallery figure {
+      min-width: 0;
+      padding: .45rem .45rem 0;
+      border: 1px solid var(--border);
+      box-shadow: 3px 3px #9c795c;
+      background: var(--surface);
+    }
+    figure a { display: block; background: #e0d2bd; }
+    figure img { display: block; width: 100%; height: auto; }
+    .gallery img { aspect-ratio: 4 / 5; object-fit: cover; }
+    .gallery figure:nth-child(3) img { object-position: center 60%; }
+    .race-photo { display: flex; flex-direction: column; }
+    .race-photo a { position: relative; flex: 1; }
+    .race-photo img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: center 56%; }
+    figcaption { padding: .65rem .4rem; }
+    footer { padding-block: 1.3rem; }
+    @media (max-width: 750px) {
+      .hero-layout, .details { grid-template-columns: 1fr; }
+      header { background: linear-gradient(145deg, var(--surface) 69%, var(--orange) 69%); }
+      header figure { width: min(90%, 300px); }
+      .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 510px) {
+      dl, .race-gallery { grid-template-columns: 1fr; }
+      .race-photo a { aspect-ratio: 4 / 5; flex: none; }
+      dl > div + div { border-top: 1px dashed var(--border); padding-top: .7rem; }
+    }
   </style>
 </head>
 <body>
-  <nav aria-label="Portfolio"><a href="./index.html#projects">← Back to projects</a></nav>
+  <nav class="wrap" aria-label="Portfolio">
+    <a href="./index.html#projects">&larr; Back to projects</a>
+    <a href="#gallery">Build gallery &darr;</a>
+  </nav>
   <main>
     <header>
-      <p class="label">Independent project · September 2026</p>
-      <h1>Marathon GPS Running Watch</h1>
-      <p class="intro">My phone kept dying on training runs, so I built a watch that could show my pace and log the run on its own. I designed the PCB, wrote the firmware, and brought it up in time to wear it for the Kelowna Marathon.</p>
-    </header>
-    <dl>
-      <div><dd>35 × 45 mm</dd><dt>Four-layer PCB</dt></div>
-      <div><dd>~14 hours</dd><dt>Measured runtime with GNSS active</dt></div>
-      <div><dd>3:55:15</dd><dt>Kelowna Marathon finish</dt></div>
-    </dl>
-    <section id="gallery" hidden aria-labelledby="gallery-title">
-      <h2 id="gallery-title">Build gallery</h2>
-      <div class="gallery">
-        <figure hidden><a href="images/watch/watch-front.jpg"><img src="images/watch/watch-front.jpg" alt="Front view of the assembled GPS watch" decoding="async"></a><figcaption>Finished watch</figcaption></figure>
-        <figure hidden><a href="images/watch/watch-wrist.jpg"><img src="images/watch/watch-wrist.jpg" alt="Assembled watch on the wrist" decoding="async"></a><figcaption>On the wrist</figcaption></figure>
-        <figure hidden><a href="images/watch/watch-pcb-front.jpg"><img src="images/watch/watch-pcb-front.jpg" alt="Component side of the assembled watch PCB" decoding="async"></a><figcaption>Assembled PCB</figcaption></figure>
-        <figure hidden><a href="images/watch/watch-pcb-back.jpg"><img src="images/watch/watch-pcb-back.jpg" alt="Back side of the watch PCB" decoding="async"></a><figcaption>PCB underside</figcaption></figure>
-        <figure hidden><a href="images/watch/watch-pcb-render.jpg"><img src="images/watch/watch-pcb-render.jpg" alt="CAD render of the watch circuit board" decoding="async"></a><figcaption>PCB render</figcaption></figure>
-        <figure hidden><a href="images/watch/watch-case.jpg"><img src="images/watch/watch-case.jpg" alt="Printed case with the electronics exposed" decoding="async"></a><figcaption>3D-printed case</figcaption></figure>
-        <figure hidden><a href="images/watch/watch-display.jpg"><img src="images/watch/watch-display.jpg" alt="Watch screen showing live run data" decoding="async"></a><figcaption>Live pace display</figcaption></figure>
-        <figure hidden><a href="images/watch/watch-marathon.jpg"><img src="images/watch/watch-marathon.jpg" alt="Watch during the Kelowna Marathon" decoding="async"></a><figcaption>Race day</figcaption></figure>
+      <div class="wrap hero-layout">
+        <div>
+          <p class="label">Independent project &middot; September 2026</p>
+          <h1>Marathon GPS <em>Running Watch</em></h1>
+          <p class="intro">My phone kept dying on training runs, so I built a watch that could show my pace and log the run on its own. I designed the PCB, wrote the firmware, and brought it up in time to wear it for the Kelowna Marathon.</p>
+        </div>
+        <figure>
+          <a href="images/watch/watch-assembled-hand.jpg"><img src="images/watch/watch-assembled-hand.jpg" alt="Assembled watch with the screen lit, held in one hand" fetchpriority="high"></a>
+          <figcaption>Finished watch in its 3D-printed case</figcaption>
+        </figure>
       </div>
-    </section>
-    <div class="details">
+    </header>
+    <div class="specs">
+      <dl class="wrap">
+        <div><dt>Four-layer PCB</dt><dd>35 &times; 45 mm</dd></div>
+        <div><dt>Measured runtime with GNSS active</dt><dd>~14 hours</dd></div>
+        <div><dt>Kelowna Marathon finish</dt><dd>3:55:15</dd></div>
+      </dl>
+    </div>
+    <div class="wrap details">
       <section>
         <h2>Hardware</h2>
         <p>The four-layer board combines an STM32U385 microcontroller, a MAX-M10S GNSS receiver, a 1.69-inch TFT, microSD storage, and a LiPo charger. I designed the GNSS antenna feed for 50 Ω and packaged the board in a 3D-printed case.</p>
@@ -76,17 +122,40 @@
         <p>The PCBs arrived two days before the marathon. I assembled and debugged the watch in about 36 hours, finished the build eight hours before the start, and wore it during the race.</p>
       </section>
     </div>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <h2 id="gallery-title">Build gallery</h2>
+        <div class="race-gallery">
+          <figure class="route-map">
+            <a href="images/watch/watch-strava-map.png"><img src="images/watch/watch-strava-map.png" alt="Strava map of the Kelowna Marathon route" loading="lazy" decoding="async"></a>
+            <figcaption>Kelowna Marathon route on Strava</figcaption>
+          </figure>
+          <figure class="race-photo">
+            <a href="images/watch/watch-event-wrist.jpg"><img src="images/watch/watch-event-wrist.jpg" alt="Assembled watch worn on the wrist at the outdoor event" loading="lazy" decoding="async"></a>
+            <figcaption>Wearing the finished watch on race day</figcaption>
+          </figure>
+        </div>
+        <div class="gallery">
+          <figure>
+            <a href="images/watch/watch-board-detail.jpg"><img src="images/watch/watch-board-detail.jpg" alt="Close-up of the populated green circuit board" loading="lazy" decoding="async"></a>
+            <figcaption>Populated four-layer PCB</figcaption>
+          </figure>
+          <figure>
+            <a href="images/watch/watch-outdoor-debug.jpg"><img src="images/watch/watch-outdoor-debug.jpg" alt="Watch electronics connected to a laptop during outdoor testing" loading="lazy" decoding="async"></a>
+            <figcaption>Testing the board outdoors</figcaption>
+          </figure>
+          <figure>
+            <a href="images/watch/watch-pace-prototype.jpg"><img src="images/watch/watch-pace-prototype.jpg" alt="Pace and elapsed-time screen on the exposed watch electronics" loading="lazy" decoding="async"></a>
+            <figcaption>Pace screen before the case went on</figcaption>
+          </figure>
+          <figure>
+            <a href="images/watch/watch-race-kit.jpg"><img src="images/watch/watch-race-kit.jpg" alt="Assembled watch beside a Kelowna Marathon bib" loading="lazy" decoding="async"></a>
+            <figcaption>Watch and race bib the night before</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
   </main>
-  <script>
-    const gallery = document.getElementById('gallery');
-    for (const img of gallery.querySelectorAll('img')) {
-      const show = () => {
-        img.closest('figure').hidden = false;
-        gallery.hidden = false;
-      };
-      img.addEventListener('load', show, { once: true });
-      if (img.complete && img.naturalWidth > 0) show();
-    }
-  </script>
+  <footer class="wrap"><a href="./index.html#projects">&larr; Back to projects</a></footer>
 </body>
 </html>
