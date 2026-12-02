@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marathon GPS Running Watch | Hasan Mohammad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root { color-scheme: light; --bg: #F7F5F0; --text: #1A1714; --muted: #605954; --accent: #2B5CE6; --border: #E2DED8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 400 1rem/1.65 "DM Sans", sans-serif; }
+    nav, main { width: min(1100px, calc(100% - 2.5rem)); margin-inline: auto; }
+    nav { padding-block: 1.25rem; border-bottom: 1px solid var(--border); }
+    a { color: var(--accent); text-underline-offset: .25em; }
+    nav a, .label, figcaption, dt { font-family: "DM Mono", monospace; font-size: .8rem; }
+    header { padding-block: clamp(2.25rem, 7vw, 5rem) 2rem; }
+    .label { color: var(--accent); }
+    h1, h2, dd { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; line-height: 1.1; }
+    h1 { font-size: clamp(2.75rem, 7vw, 5.25rem); max-width: 13ch; margin: .4rem 0 1rem; }
+    h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin-block: 0 .75rem; }
+    p { margin-block: 0 1rem; max-width: 68ch; }
+    .intro, .details p, figcaption { color: var(--muted); }
+    .intro { font-size: 1.12rem; }
+    dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); margin: 1rem 0 2.5rem; border-block: 1px solid var(--border); gap: 1rem; padding: 1rem 0; }
+    dd { margin: 0; font-size: 1.65rem; }
+    dt { margin-top: .25rem; color: var(--muted); }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+    figure { margin: 0; border: 1px solid var(--border); background: white; }
+    figure:first-of-type { grid-column: 1 / -1; }
+    figure a { display: block; background: #EEEBE6; }
+    figure img { display: block; width: 100%; height: clamp(12rem, 42vw, 22rem); object-fit: contain; }
+    figure:first-of-type img { height: clamp(15rem, 50vw, 36rem); }
+    figcaption { padding: .65rem 1rem; }
+    .details { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 2rem; margin-block: 3rem; }
+    @media (max-width: 600px) { .gallery { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Portfolio"><a href="./index.html#projects">← Back to projects</a></nav>
+  <main>
+    <header>
+      <p class="label">Independent project · September 2026</p>
+      <h1>Marathon GPS Running Watch</h1>
+      <p class="intro">My phone kept dying on training runs, so I built a watch that could show my pace and log the run on its own. I designed the PCB, wrote the firmware, and brought it up in time to wear it for the Kelowna Marathon.</p>
+    </header>
+    <dl>
+      <div><dd>35 × 45 mm</dd><dt>Four-layer PCB</dt></div>
+      <div><dd>~14 hours</dd><dt>Measured runtime with GNSS active</dt></div>
+      <div><dd>3:55:15</dd><dt>Kelowna Marathon finish</dt></div>
+    </dl>
+    <section id="gallery" hidden aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Build gallery</h2>
+      <div class="gallery">
+        <figure hidden><a href="images/watch/watch-front.jpg"><img src="images/watch/watch-front.jpg" alt="Front view of the assembled GPS watch" decoding="async"></a><figcaption>Finished watch</figcaption></figure>
+        <figure hidden><a href="images/watch/watch-wrist.jpg"><img src="images/watch/watch-wrist.jpg" alt="Assembled watch on the wrist" decoding="async"></a><figcaption>On the wrist</figcaption></figure>
+        <figure hidden><a href="images/watch/watch-pcb-front.jpg"><img src="images/watch/watch-pcb-front.jpg" alt="Component side of the assembled watch PCB" decoding="async"></a><figcaption>Assembled PCB</figcaption></figure>
+        <figure hidden><a href="images/watch/watch-pcb-back.jpg"><img src="images/watch/watch-pcb-back.jpg" alt="Back side of the watch PCB" decoding="async"></a><figcaption>PCB underside</figcaption></figure>
+        <figure hidden><a href="images/watch/watch-pcb-render.jpg"><img src="images/watch/watch-pcb-render.jpg" alt="CAD render of the watch circuit board" decoding="async"></a><figcaption>PCB render</figcaption></figure>
+        <figure hidden><a href="images/watch/watch-case.jpg"><img src="images/watch/watch-case.jpg" alt="Printed case with the electronics exposed" decoding="async"></a><figcaption>3D-printed case</figcaption></figure>
+        <figure hidden><a href="images/watch/watch-display.jpg"><img src="images/watch/watch-display.jpg" alt="Watch screen showing live run data" decoding="async"></a><figcaption>Live pace display</figcaption></figure>
+        <figure hidden><a href="images/watch/watch-marathon.jpg"><img src="images/watch/watch-marathon.jpg" alt="Watch during the Kelowna Marathon" decoding="async"></a><figcaption>Race day</figcaption></figure>
+      </div>
+    </section>
+    <div class="details">
+      <section>
+        <h2>Hardware</h2>
+        <p>The four-layer board combines an STM32U385 microcontroller, a MAX-M10S GNSS receiver, a 1.69-inch TFT, microSD storage, and a LiPo charger. I designed the GNSS antenna feed for 50 Ω and packaged the board in a 3D-printed case.</p>
+      </section>
+      <section>
+        <h2>Firmware</h2>
+        <p>I wrote the firmware in C/C++. It parses NMEA messages from the receiver, calculates and displays live pace, and logs run data to microSD.</p>
+      </section>
+      <section>
+        <h2>Bring-up and race day</h2>
+        <p>The PCBs arrived two days before the marathon. I assembled and debugged the watch in about 36 hours, finished the build eight hours before the start, and wore it during the race.</p>
+      </section>
+    </div>
+  </main>
+  <script>
+    const gallery = document.getElementById('gallery');
+    for (const img of gallery.querySelectorAll('img')) {
+      const show = () => {
+        img.closest('figure').hidden = false;
+        gallery.hidden = false;
+      };
+      img.addEventListener('load', show, { once: true });
+      if (img.complete && img.naturalWidth > 0) show();
+    }
+  </script>
+</body>
+</html>
