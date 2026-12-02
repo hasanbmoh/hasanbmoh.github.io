@@ -1,0 +1,173 @@
+
+/* Orange draft: a workshop notebook built around the existing portfolio. */
+.running {
+  --bg: #ebe2d3;
+  --surface: #f8f0e2;
+  --text: #211c18;
+  --muted: #5b5045;
+  --accent: #9e310b;
+  --orange: #ff7845;
+  --border: #bcae9b;
+  --serif: 'DM Serif Display', Georgia, serif;
+}
+.running nav { border-bottom: 2px solid var(--text); }
+.running .nav-logo { text-decoration: underline; text-decoration-color: var(--orange); text-underline-offset: .3em; }
+.running #hero {
+  color: var(--text);
+  border-block: 5px solid var(--text);
+  background: var(--surface);
+}
+.running #hero::before {
+  background: repeating-linear-gradient(0deg, #211c1830 0 1px, transparent 1px 24px), var(--orange);
+  clip-path: polygon(76% 0, 100% 0, 100% 100%, 61% 100%);
+}
+.running .hero-role, .running .hero-sub { color: var(--text); }
+.running .hero-role { font: 500 .9rem/1.5 var(--mono); margin-top: 1.5rem; }
+.running h1 { font-weight: 400; line-height: .91; letter-spacing: -.065em; }
+.running h1 span:last-child { color: var(--accent); font-style: italic; }
+.running .hero-figure {
+  width: 71%;
+  margin: 8% auto;
+  transform: rotate(3deg);
+  border: 0;
+  padding: 8px 8px 16px;
+  background: #f8f0e2;
+  box-shadow: 5px 6px 0 var(--text);
+}
+.running .hero-figure::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  top: -11px;
+  left: 31%;
+  width: 38%;
+  height: 23px;
+  transform: rotate(-8deg);
+  background: #ff7845e8;
+}
+.running .hero-cta a { background: var(--orange); color: var(--text); box-shadow: 3px 3px var(--text); }
+.running h2 { font-weight: 400; letter-spacing: -.035em; }
+.running #about .container, .running #experience .container, .running #projects .container { max-width: 1100px; }
+
+.running #about {
+  background: #e9dbc7;
+  border-block: 1px solid #ad9980;
+}
+.running .about-layout { display: grid; gap: 1.5rem; }
+.running .about-text { max-width: 68ch; }
+.running .about-stats {
+  margin: 0;
+  padding: .7rem 1rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .75rem;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 4px 4px var(--border);
+}
+.running .about-stats > div { min-width: 0; }
+.running .stat-num { color: var(--accent); }
+.running .stat-label { color: var(--muted); line-height: 1.4; }
+
+.running #experience { background: var(--surface); }
+.running .exp-list { display: flex; gap: 0; border-left: 2px solid var(--text); margin-left: .45rem; }
+.running .exp-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 0 0 1.75rem 1.45rem;
+  margin-bottom: 1.75rem;
+  border: 0;
+  border-bottom: 1px dashed var(--border);
+  background: transparent;
+}
+.running .exp-card:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: 0; }
+.running .exp-card::before {
+  content: '';
+  position: absolute;
+  top: .57rem;
+  left: -.41rem;
+  width: .72rem;
+  height: .72rem;
+  border-radius: 50%;
+  background: var(--orange);
+  border: 1px solid var(--text);
+  outline: 3px solid var(--surface);
+}
+.running .exp-org { font-size: 1.4rem; }
+.running .exp-date { order: -1; white-space: normal; }
+
+.running #projects {
+  background-color: var(--bg);
+  background-image: radial-gradient(#76543e26 .8px, transparent .8px);
+  background-size: 14px 14px;
+}
+.running .project-group {
+  border-top: 2px solid var(--text);
+  padding-top: .8rem;
+}
+.running .project-group .section-sublabel {
+  width: fit-content;
+  max-width: 100%;
+  padding: .25rem .6rem;
+  border: 0;
+  background: var(--orange);
+  color: var(--text);
+}
+.running .project-group + .project-group { margin-top: 3.5rem; }
+.running .project-flagship, .running .project-card {
+  border: 1px solid var(--border);
+  box-shadow: 3px 3px var(--text);
+}
+.running .flagship-img, .running .watch-flagship .flagship-img { padding: .8rem; background: #e0d2bd; }
+.running .flagship-img img { height: auto; }
+.running .flagship-title { font-size: clamp(1.65rem, 3vw, 2.45rem); }
+.running .project-card .project-img { padding: .4rem; background: #e0d2bd; margin-bottom: .85rem; }
+.running .project-card .project-img img { max-height: 14rem; object-fit: contain; }
+.running .project-card:has(> .project-img:not([hidden])) { display: block; }
+
+.running #awards { background: #ead4be; }
+.running .awards-grid { gap: 0 1.4rem; }
+.running .award-card, .running .award-card:hover {
+  border: 0;
+  border-top: 1px dashed #9d7961;
+  padding-inline: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.running #skills { background: var(--surface); }
+.running .skill-group h3 { color: var(--accent); }
+.running #contact { background: var(--text); color: #fff6e9; }
+.running #contact .contact-blurb { color: #ebdcc9; }
+.running #contact .text-link { color: #ffb093; overflow-wrap: anywhere; }
+
+@media (min-width: 760px) {
+  .running .hero-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); }
+  .running .about-layout { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: center; gap: 3rem; }
+  .running .about-stats { grid-template-columns: minmax(0, 1fr); transform: rotate(-2deg); }
+  .running .about-stats > div + div { border-top: 1px dashed var(--border); padding-top: .65rem; }
+  .running #experience .container { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 2rem; }
+  .running .exp-card { grid-template-columns: minmax(0, 1fr) auto; }
+  .running .exp-date { order: 0; }
+  .running .project-group-body > :is(.projects-grid, .projects-grid--2) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .running .project-group:last-child .project-group-body > .projects-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .running .project-flagship { grid-template-columns: minmax(0, 1.07fr) minmax(0, 1fr); }
+  .running .project-group:nth-of-type(odd) .project-flagship:has(> .flagship-img:not([hidden])) > .flagship-img {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .running .project-group:nth-of-type(odd) .project-flagship:has(> .flagship-img:not([hidden])) > .flagship-body {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+@media (max-width: 650px) {
+  .running #hero::before { clip-path: polygon(100% 49%, 100% 100%, 8% 100%); }
+  .running .hero-art { justify-self: center; }
+}

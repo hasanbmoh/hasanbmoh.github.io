@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hasan Mohammad — Electrical Engineering | Biomedical Preview</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="biomedical"><aside class="preview-bar" aria-label="Design previews"><span>Design previews</span><a href="classic.html">Classic</a><a href="biomedical.html" aria-current="page">Biomedical</a><a href="running.html">Running</a><a href="../../index.html">Current homepage</a></aside>
+
+<nav>
+  <a href="#hero" class="nav-logo">Hasan Mohammad</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#awards">Awards</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="container hero-layout">
+    <div>
+      <h1>Hasan Mohammad</h1>
+      <p class="hero-role">Electrical engineering student at UBC Okanagan</p>
+      <p class="hero-sub">I build circuit boards and embedded systems. At UBC&rsquo;s Molecular Data Storage Lab, I write software to track drift in single-molecule microscopy.</p>
+      
+      <p class="hero-cta"><a href="#projects">View projects &rarr;</a></p>
+    </div>
+    <div class="hero-art">
+      <canvas class="hero-graphic" width="440" height="480" aria-hidden="true"></canvas>
+      <figure class="hero-figure">
+        <img src="../../images/about/hasan-mohammad.jpg" alt="Portrait of Hasan Mohammad">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-text">
+        <h2>About</h2>
+        <p>I study electrical engineering at UBC Okanagan and work on embedded systems and PCB design.</p>
+        <p>I led electrical work on Okanagan Marine Robotics&rsquo; underwater vehicle for RoboSub 2025. Our team finished 11th out of 58. I also work in UBC&rsquo;s Molecular Data Storage Lab, where I write drift correction software and help prepare samples for single-molecule fluorescence microscopy.</p>
+        <p>I&rsquo;m looking for a co-op in embedded systems, power electronics, or hardware design.</p>
+        <div class="about-stats">
+          <div>
+            <div class="stat-num">92%</div>
+            <div class="stat-label">CGPA</div>
+          </div>
+          <div>
+            <div class="stat-num">11th</div>
+            <div class="stat-label">At RoboSub 2025</div>
+          </div>
+          <div>
+            <div class="stat-num">300+</div>
+            <div class="stat-label">Students Reached</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <h2>Experience</h2>
+    <div class="exp-list">
+      <div class="exp-card">
+        <div class="exp-org">UBC Molecular Data Storage Lab</div>
+        <div class="exp-date">Oct 2024 – Present</div>
+        <div class="exp-role">Research Assistant · Kelowna, BC</div>
+        <ul class="exp-bullets">
+          <li>Developed Python software for real-time drift estimation in single-molecule localization microscopy and presented it at Frontiers in Biophysics 2026</li>
+          <li>Evaluated gold nanoparticle fiducials for multi-hour DNA-PAINT imaging and designed a low-volume TIRF sample chamber</li>
+          <li>Designed a six-helix DNA origami tube in caDNAno</li>
+          <li>Created engineering drawings and collaborated with technicians to fabricate parts with 0.067mm precision</li>
+        </ul>
+      </div>
+      <div class="exp-card">
+        <div class="exp-org">Okanagan Marine Robotics</div>
+        <div class="exp-date">Sept 2024 – Present</div>
+        <div class="exp-role">Electrical Lead · Engineering Design Team</div>
+        <ul class="exp-bullets">
+          <li>Led electromechanical integration and validation of an autonomous underwater vehicle, coordinating 6 embedded electronics, sensing, power, and communication subsystems</li>
+          <li>Reworked and tested 19 boards with 0402 and QFN components</li>
+          <li>Debugged and validated power and communication subsystems across 12 PCBs using oscilloscopes and firmware-level diagnostics</li>
+          <li>Led design of the 2025 electrical suite — 7 PCBs including killswitch, power distribution, servo control, and STM32 main controller</li>
+          <li>System achieved 11th place out of 58 international teams (2nd in Canada) at RoboSub competition</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <h2>Projects</h2>
+
+    <p class="section-sublabel">Personal Hardware</p>
+    <div class="project-flagship watch-flagship">
+      <a class="flagship-img" href="../../watch.html" data-project-image hidden>
+        <img src="../../images/watch/watch-front.jpg" alt="Front view of the assembled GPS watch" decoding="async">
+      </a>
+      <div class="flagship-body">
+        <div class="flagship-title">Marathon GPS Running Watch</div>
+        <div class="flagship-org">Independent Project · September 2026</div>
+        <p class="flagship-desc">Built a GPS watch around a custom 35 × 45 mm four-layer PCB with an STM32U385 microcontroller, a MAX-M10S GNSS receiver, and a 50 Ω antenna feed. Wrote C/C++ firmware for live pace and microSD logging and packaged the electronics in a 3D-printed case. Measured about 14 hours of battery life with GNSS active and wore the watch for the Kelowna Marathon (3:55:15).</p>
+        <div class="flagship-tags">
+          <span class="tag">PCB Design</span>
+          <span class="tag">STM32</span>
+          <span class="tag">GNSS</span>
+          <span class="tag">Embedded C/C++</span>
+          <span class="tag">RF Layout</span>
+        </div>
+        <a class="btn btn-ghost" href="../../watch.html">View watch project →</a>
+      </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- LAB PROJECTS -->
+    <p class="section-sublabel" id="research-projects" style="scroll-margin-top: 6rem">UBC Molecular Data Storage Lab</p>
+    <div class="projects-grid--2" style="margin-bottom:3rem;">
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="../../images/research/drift-correction.png" alt="Screenshot of the drift correction interface" decoding="async">
+        </div>
+        <div class="project-title">Real-Time Drift Correction for Single-Molecule Microscopy</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · Presented August 2026</div>
+        <p class="project-desc">Built a Python and PyQtGraph interface that tracks gold nanoparticle fiducials to estimate drift during image acquisition. Compared Gaussian, phasor, and radial symmetry localization methods and presented the work at Frontiers in Biophysics 2026. Closed-loop microscope stage integration is in progress.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">PyQtGraph</span>
+          <span class="tag">SMLM</span>
+          <span class="tag">Image Analysis</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="../../images/research/dna-paint-fiducials.png" alt="Microscopy image of gold nanoparticle fiducials" decoding="async">
+        </div>
+        <div class="project-title">Gold Nanoparticle Fiducials for DNA-PAINT</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · Manuscript in Preparation</div>
+        <p class="project-desc">Tested gold nanoparticle attachment methods for tracking drift during two- to three-hour DNA-PAINT acquisitions. Compared formulations for marker adhesion, DNA-PAINT blinking, and measured image resolution. Contributed to the manuscript draft.</p>
+        <div class="project-tags">
+          <span class="tag">DNA-PAINT</span>
+          <span class="tag">Gold Nanoparticles</span>
+          <span class="tag">Fluorescence Microscopy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="../../images/research/tirf-chamber.png" alt="Fabricated TIRF microscope sample chamber" decoding="async">
+        </div>
+        <div class="project-title">TIRF Microscope Sample Chamber</div>
+        <div class="project-org">UBC Molecular Data Storage Lab</div>
+        <p class="project-desc">Designed and fabricated a sealed fluidic chamber for imaging DNA origami by total internal reflection fluorescence microscopy. The chamber was designed to reduce sample volume, simplify handling, and limit evaporation and thermal drift during long acquisitions.</p>
+        <div class="project-tags">
+          <span class="tag">Fluidic Design</span>
+          <span class="tag">Mechanical Design</span>
+          <span class="tag">TIRF Microscopy</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img research-media" data-project-image hidden>
+          <img src="../../images/research/dna-origami-tube.png" alt="Design render of the six-helix DNA origami tube" decoding="async">
+        </div>
+        <div class="project-title">Six-Helix DNA Origami Tube</div>
+        <div class="project-org">UBC Molecular Data Storage Lab · In Progress</div>
+        <p class="project-desc">Designed a six-helix DNA origami tube in caDNAno, laying out staples and crossovers. Exploring biotin functionalization and evaluating the design with oxDNA.</p>
+        <div class="project-tags">
+          <span class="tag">DNA Origami</span>
+          <span class="tag">caDNAno</span>
+          <span class="tag">oxDNA</span>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- AUV FLAGSHIP -->
+    <p class="section-sublabel">Okanagan Marine Robotics</p>
+    <div class="project-flagship">
+      <div class="flagship-img">
+          <img src="../../images/marine-robotics/okmr_v2.jpg" alt="AUV">
+      </div>
+      <div class="flagship-body">
+        <div class="flagship-eyebrow">Flagship Project</div>
+        <div class="flagship-title">Autonomous Underwater Vehicle</div>
+        <div class="flagship-org">RoboSub 2025 · Summer Build & Integration</div>
+        <p class="flagship-desc">As electrical lead, I coordinated six subsystems and helped integrate and debug the vehicle for RoboSub 2025. I also repaired and tested circuit boards during the build.</p>
+        <div class="flagship-tags">
+          <span class="tag">Hardware Design</span>
+          <span class="tag">Altium</span>
+          <span class="tag">System Integration</span>
+          <span class="tag">PCB Rework</span>
+          <span class="tag">Leadership</span>
+          <span class="tag">Embedded Systems</span>
+          <span class="tag">Embedded Programming</span>
+          <span class="tag">RoboSub 2025</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUV SUB-PROJECTS -->
+    <div class="projects-grid" style="margin-bottom: 3rem;">
+      <div class="project-card" id="auv-controller" style="scroll-margin-top: 6rem">
+        <div class="project-img">
+          <img src="../../images/marine-robotics/stm32_board.png" alt="STM32F7 Main Controller PCB — Altium Render">
+        </div>
+        <div class="project-eyebrow">Solo Project</div>
+        <div class="project-title">STM32F7 Main Controller Board</div>
+        <div class="project-org">Okanagan Marine Robotics · 2025</div>
+        <p class="project-desc">Designed the AUV&rsquo;s STM32 controller board with a CAN bus, USB-to-JTAG debugging, a Jetson interface, leak and environmental sensors, and eight PWM outputs for thruster control. It plugs directly into the power distribution board.</p>
+        <div class="project-tags">
+          <span class="tag">STM32F7</span>
+          <span class="tag">Altium Designer</span>
+          <span class="tag">CAN Bus</span>
+          <span class="tag">USB-to-JTAG</span>
+          <span class="tag">8× PWM</span>
+          <span class="tag">Jetson Interface</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img" data-project-image hidden>
+          <img src="../../images/marine-robotics/pcb-suite.jpg" alt="Marine robotics electrical system circuit boards" decoding="async">
+        </div>
+        <div class="project-title">Full Electrical Architecture — 7 PCBs</div>
+        <div class="project-org">Okanagan Marine Robotics · 2025</div>
+        <p class="project-desc">Coordinated the design of seven PCBs for the 2025 vehicle, including the kill switch, power distribution board, servo controller, and STM32 main controller.</p>
+        <div class="project-tags">
+          <span class="tag">PCB Design Lead</span>
+          <span class="tag">Power Distribution</span>
+          <span class="tag">Killswitch</span>
+          <span class="tag">Servo Control</span>
+          <span class="tag">Altium Designer</span>
+        </div>
+      </div>
+
+
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- ISS FLAGSHIP -->
+    <p class="section-sublabel">International Space Station</p>
+    <div class="project-flagship" style="margin-bottom:1.5rem;">
+      <div class="flagship-img">
+          <img src="../../images/iss/ISS_Main1.jpg" alt="ISS Earth View"> 
+      </div>
+      <div class="flagship-body">
+        <div class="flagship-title">Student Experiments Aboard the ISS</div>
+        <div class="flagship-org">2019 – 2023 · Secondary School</div>
+        <p class="flagship-desc">Designed and programmed four student experiments that ran aboard the ISS and returned imagery and sensor data. Two were named Top 50 finalists in ESA Mission Space Lab.</p>
+        <div class="flagship-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Remote Sensing</span>
+          <span class="tag">ESA Mission Space Lab</span>
+          <span class="tag">Orbital Science</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ISS SUB-CARDS -->
+    <div class="projects-grid--2" style="margin-bottom:3rem;">
+
+      <div class="project-card">
+        <div class="project-title">Orbital Wildfire Risk Mapping</div>
+        <div class="project-org">ISS · Experiment I</div>
+        <p class="project-desc">Used time-lapse imagery from the ISS to calculate NDVI, a measure of vegetation greenness, and explored its use in wildfire risk mapping.</p>
+        <div class="project-tags">
+          <span class="tag">NDVI Analysis</span>
+          <span class="tag">Remote Sensing</span>
+          <span class="tag">Python</span>
+          <span class="tag">Climate Science</span>
+          <span class="tag">Top 50 Global Finalist</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="../../images/iss/Elevation.png" alt="Earth Mass Map">
+        </div>
+        <div class="project-title">Earth Mass Distribution Map</div>
+        <div class="project-org">ISS · Experiment II</div>
+        <p class="project-desc">Used ISS orbital velocity data to estimate variations in Earth&rsquo;s gravitational field and explored what those estimates might suggest about mass distribution.</p>
+        <div class="project-tags">
+          <span class="tag">Orbital Mechanics</span>
+          <span class="tag">Gravitational Physics</span>
+          <span class="tag">Python</span>
+          <span class="tag">Geophysics</span>
+          <span class="tag">Top 50 Global Finalist</span>
+        </div>
+      </div>
+
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- OTHER PROJECTS -->
+    <p class="section-sublabel">Other Projects</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-img">
+            <img src="../../images/other/Loop_Image.jpg" alt="Fatigue tracker prototype">
+        </div>
+        <div class="project-eyebrow">Hackathon · Top 6 of 180 Teams</div>
+        <div class="project-title">Fatigue and Sleep Tracker Prototype</div>
+        <div class="project-org">24-Hour Hackathon · Canada</div>
+        <p class="project-desc">Built the hardware for a 24-hour hackathon prototype using a Raspberry Pi, MAX30100 sensor, button, and LED. The prototype sent heart-rate readings to a teammate&rsquo;s Flask backend for a fatigue estimate and alarm demo. Our team was a top-six finalist.</p>
+        <div class="project-tags">
+          <span class="tag">Raspberry Pi</span>
+          <span class="tag">MAX30100</span>
+          <span class="tag">Hardware Integration</span>
+          <span class="tag">Sensor Interfacing</span>
+          <span class="tag">Top 6 / 180 Teams</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+            <img src="../../images/other/cansat_landing.jpg" alt="Atmospheric Probe">
+        </div>
+        <div class="project-title">Atmospheric Data Collection Probe</div>
+        <div class="project-org">Personal Project · Oct 2022 – May 2024</div>
+        <p class="project-desc">Designed, soldered, and programmed 2 atmospheric data collection probes with an onboard turbine for power generation and a LIDAR-driven airbag descent system. Launched to 1km altitude and successfully recovered with minimal damage.</p>
+        <div class="project-tags">
+          <span class="tag">PCB Design</span>
+          <span class="tag">LIDAR</span>
+          <span class="tag">Power Generation</span>
+          <span class="tag">Embedded C</span>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-img">
+          <img src="../../images/other/FRC.jpg" alt="STRIX Robotics">
+        </div>
+        <div class="project-title">Competitive Robotics Founder — FIRST</div>
+        <div class="project-org">9550 STRIX Robotics · Sep 2021 – Mar 2024</div>
+        <p class="project-desc">Led design and assembly of electromechanical systems — drive base, pivoting arm, and variable-speed launcher — competing against 38 international teams. Founded and grew the team to 25+ members and raised over $20,000 through sponsorships and grants.</p>
+        <div class="project-tags">
+          <span class="tag">Electromechanical</span>
+          <span class="tag">Team Leadership</span>
+          <span class="tag">Sponsorship</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="container">
+    <h2>Awards and scholarships</h2>
+    <div class="awards-grid">
+      <div class="award-card">
+        <div class="award-year">2025</div>
+        <div class="award-name">UBC Deputy Vice Chancellor's Scholarship</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2024</div>
+        <div class="award-name">UBC Presidential Scholars Award</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2024</div>
+        <div class="award-name">Beedie Luminaries SHINE Scholarship</div>
+      </div>
+      <div class="award-card">
+        <div class="award-year">2024</div>
+        <div class="award-name">Young Citizen of the Year Finalist — City of Kelowna</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <h2>Tools and techniques</h2>
+    <div class="skills-layout">
+      <div class="skill-group">
+        <h3>Electronics &amp; PCB Design</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>PCB design</strong>Altium Designer, KiCad, analog and digital circuits, four-layer layout</li>
+          <li class="skill-item"><strong>RF &amp; interfaces</strong>50 Ω GNSS antenna routing, CAN, USB-C</li>
+          <li class="skill-item"><strong>Prototyping &amp; bring-up</strong>Oscilloscope troubleshooting, fine-pitch SMD rework (QFN, QFP, 0402), SolidWorks, 3D printing</li>
+        </ul>
+        <a class="skill-example" href="#auv-controller">STM32F7 controller board →</a>
+      </div>
+      <div class="skill-group">
+        <h3>Embedded Firmware</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>Microcontrollers</strong>C/C++ on STM32 and ESP32</li>
+          <li class="skill-item"><strong>Peripheral interfaces</strong>DMA, UART, SPI, I²C, sensor and display integration</li>
+          <li class="skill-item"><strong>GNSS &amp; data logging</strong>NMEA parsing, live pace calculation, microSD logging</li>
+        </ul>
+        <a class="skill-example" href="../../watch.html">Marathon GPS watch →</a>
+      </div>
+      <div class="skill-group">
+        <h3>Microscopy &amp; Research</h3>
+        <ul class="skill-list">
+          <li class="skill-item"><strong>Fluorescence microscopy</strong>TIRF, DNA-PAINT, single-molecule localization microscopy (SMLM)</li>
+          <li class="skill-item"><strong>Image analysis</strong>Python, SciPy, PyQtGraph, Gaussian fitting, phasor and radial symmetry localization</li>
+          <li class="skill-item"><strong>Sample preparation &amp; design</strong>Gold nanoparticle fiducials, fluidic sample chambers, DNA origami design in caDNAno</li>
+        </ul>
+        <a class="skill-example" href="#research-projects">Microscopy research projects →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-layout">
+      <div>
+        <h2>Contact</h2>
+        <p class="contact-blurb">For co-op opportunities or questions about my work, you can reach me by email or LinkedIn.</p>
+        <div class="contact-links">
+          <a href="mailto:hasanbm@student.ubc.ca" class="text-link">hasanbm@student.ubc.ca
+          </a>
+
+          <a href="https://www.linkedin.com/in/hasan-moh/" target="_blank" rel="noopener" class="text-link">linkedin.com/in/hasan-moh
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Hasan Mohammad (He/Him)</span>
+  <span>Electrical Engineering — UBC Okanagan</span>
+</footer>
+
+<script>
+  const graphic = document.querySelector('.hero-graphic');
+  const isBiomedical = document.body.classList.contains('biomedical');
+  const isRunning = document.body.classList.contains('running');
+
+  if (graphic && (isBiomedical || isRunning)) {
+    const ctx = graphic.getContext('2d');
+    const width = graphic.width;
+    const height = graphic.height;
+
+    if (ctx && isBiomedical) {
+      const center = height / 2;
+      const amplitude = height * 0.39;
+      const wave = (x, strand) => center + strand * amplitude * Math.sin(x / 56);
+      ctx.strokeStyle = '#84cbb0';
+      ctx.lineWidth = 2;
+      for (let x = 0; x < width; x += 14) {
+        ctx.beginPath();
+        ctx.moveTo(x, wave(x, 1));
+        ctx.lineTo(x, wave(x, -1));
+        ctx.stroke();
+      }
+      ctx.strokeStyle = '#d8efb9';
+      ctx.lineWidth = 4;
+      for (const strand of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(0, center);
+        for (let x = 1; x <= width; x++) ctx.lineTo(x, wave(x, strand));
+        ctx.stroke();
+      }
+    }
+
+    if (ctx && isRunning) {
+      const points = [[20, 368], [98, 452], [168, 400], [238, 416], [365, 262], [306, 180], [405, 81], [351, 24]];
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      for (const [color, lineWidth] of [['#a5360a', 42], ['#fff1cf', 5]]) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = lineWidth;
+        ctx.beginPath();
+        ctx.moveTo(...points[0]);
+        for (const point of points.slice(1)) ctx.lineTo(...point);
+        ctx.stroke();
+      }
+    }
+  }
+
+
+  for (const container of document.querySelectorAll('[data-project-image]')) {
+    const img = container.querySelector('img');
+    const show = () => {
+      container.hidden = false;
+      const card = container.closest('[data-image-only-card]');
+      if (card) card.hidden = false;
+    };
+    img.addEventListener('load', show, { once: true });
+    if (img.complete && img.naturalWidth > 0) show();
+  }
+</script>
+</body>
+</html>
