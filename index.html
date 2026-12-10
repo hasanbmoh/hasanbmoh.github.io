@@ -634,6 +634,27 @@ html { scroll-padding-top: 5.5rem; }
   .running .watch-flagship:has(.watch-media > :not([hidden])) > .watch-media { grid-column: 2; grid-row: 1; }
   .running .watch-flagship:has(.watch-media > :not([hidden])) > .flagship-body { grid-column: 1; grid-row: 1; }
 }
+
+.architecture-images {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  gap: 0;
+  margin-inline: -.85rem;
+}
+.running .project-card .architecture-images { padding: .15rem; }
+.architecture-images a { display: grid; align-items: center; min-width: 0; }
+.running .project-card .architecture-images img {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+
+@media (min-width: 760px) {
+  .running .project-group-body > .auv-board-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+  }
+}
+
   </style>
 </head>
 <body class="running">
@@ -798,7 +819,7 @@ html { scroll-padding-top: 5.5rem; }
     </div>
 
     <!-- AUV SUB-PROJECTS -->
-    <div class="projects-grid" style="margin-bottom: 3rem;">
+    <div class="projects-grid auv-board-grid" style="margin-bottom: 3rem;">
       <div class="project-card" id="auv-controller" style="scroll-margin-top: 6rem">
         <div class="project-img">
           <img src="images/marine-robotics/stm32_board.png" alt="STM32F7 Main Controller PCB — Altium Render">
@@ -818,8 +839,13 @@ html { scroll-padding-top: 5.5rem; }
       </div>
 
       <div class="project-card">
-        <div class="project-img" data-project-image hidden>
-          <img src="images/marine-robotics/pcb-suite.jpg" alt="Marine robotics electrical system circuit boards" decoding="async">
+        <div class="project-img architecture-images">
+          <a href="images/marine-robotics/Block_Diagram.png" aria-label="Open the AUV electrical block diagram at full size">
+            <img src="images/marine-robotics/Block_Diagram.png" width="1277" height="912" alt="AUV electrical block diagram showing power and control connections across the battery, main, and actuator hulls" loading="lazy" decoding="async">
+          </a>
+          <a href="images/marine-robotics/pcb-suite.jpg" aria-label="Open the AUV circuit board photo at full size">
+            <img src="images/marine-robotics/pcb-suite.jpg" alt="Stack of circuit boards from the AUV electrical system" loading="lazy" decoding="async">
+          </a>
         </div>
         <div class="project-title">Full Electrical Architecture — 7 PCBs</div>
         <div class="project-org">Okanagan Marine Robotics · 2025</div>
